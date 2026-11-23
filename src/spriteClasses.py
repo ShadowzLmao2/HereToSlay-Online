@@ -152,7 +152,7 @@ class Button(pygame.sprite.Sprite):
         self.method()
 
 
-class TextBoard(pygame.sprite.Sprite):
+class TextBox(pygame.sprite.Sprite):
 
     def __init__(self, x, y, text, width, height):
         pygame.sprite.Sprite.__init__(self)

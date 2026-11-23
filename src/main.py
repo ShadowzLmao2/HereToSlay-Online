@@ -338,6 +338,24 @@ def playFromHand(card: int, cardType: int) -> None:
         print(playerHand[activePlayer.current()])
     return
 
+def excavate(player,count,type=cardType.Any) -> None:
+    matches: int = 0
+    for i in range(-1,-count-1):
+        print(mainDeck[i])
+        if Cards[mainDeck[i]]["Card Type"] == type:
+            matches += 1
+    if type == cardType.Any or matches > 1: #Multiple selectable cards
+        choice = int(input())
+        playerHand[player].append(mainDeck[choice].pop())
+    elif matches == 0: return #No cards of the right type
+    else: #One card of the right type
+        index = 0
+        for i in range(-1,-count-1):
+            if Cards[mainDeck[i]]["Card Type"] == type:
+                index = i
+        playerHand[player].append(mainDeck[index])
+    return
+
 def activateHeroAbility(player, index: int, summoned: bool = False) -> None:
     global AP, silverLining, panguardian, heroAbilityUsed
     if heroAbilityUsed[index] and not heroItems[player][index] == "Bottomless Bag" and not bardBanner:
@@ -471,7 +489,7 @@ def activateBanner(banner = playerBanners[activePlayer]):
             playItem(index,playerHand[activePlayer.current()][index],activePlayer.current())
     activatedBanner = True
     return
-    
+
 def useHeroAbility(hero) -> None:
     global playerEffects, globalModifier, AP, canModify, dragalterModifier
     match Cards[hero]["Effect"]:
@@ -558,7 +576,7 @@ def useHeroAbility(hero) -> None:
         case cardEffect.WiseShield:
             globalModifier += 3
         case cardEffect.Bullseye:
-            return
+            excavate(player,3)
         case cardEffect.Hook:
             playCards(player,1,cardType.Item)
             drawCard(player=player)
@@ -833,7 +851,7 @@ def useHeroAbility(hero) -> None:
         case cardEffect.NimbleGray:
             playerEffects[player-1].append("Nimble Gray")
         case cardEffect.Mimi:
-            return
+            useHeroAbility(Cards[choosePlayer()][chooseHero()])
         case cardEffect.GiftBearer:
             return
         case cardEffect.SantaClaws:

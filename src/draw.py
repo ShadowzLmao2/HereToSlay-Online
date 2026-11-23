@@ -73,7 +73,7 @@ h = 0
 
 os.environ['SDL_VIDEO_CENTERED'] = '1' #What does this do?
 
-w, h = info.current_w, info.current_h
+#w, h = info.current_w, info.current_h
 
 screen = pygame.display.set_mode((1280,720), pygame.RESIZABLE, pygame.SCALED)
 #screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
@@ -83,12 +83,12 @@ background = MonsterCard(Cards[card]["Image"],200,280,0,0)
 #background = MonsterCard(0,200,280,0,0)
 button = Button(400,400,100,100,lambda:background.fetch_image(card),(128,128,128))
 
-textBoard = TextBoard(200,400,"this is a sign",100,40)
+textBox = TextBox(200,400,"this is a sign",100,40)
 
 #screen.blit(background, (0, 0))
 
 all_sprites = pygame.sprite.Group()
 all_sprites.add(background)
 all_sprites.add(button)
-all_sprites.add(textBoard)
+all_sprites.add(textBox)
 pygame.quit()
