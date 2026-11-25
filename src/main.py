@@ -1046,9 +1046,9 @@ def playHero(index,player,loseAP: bool = True) -> None:
     global heroAbilityUsed, heroItems
     heroAbilityUsed.append(False)
     print(playerHand[player][index])
-    if gamemode == 1 or (gamemode == 2 and len(playerHeroes[player]) < 5):
+    if activePlayer.gamemode() == 1 or (activePlayer.gamemode() == 2 and len(playerHeroes[player]) < 5):
         playerHeroes[player].append(playerHand[player].pop(index))
-    elif gamemode == 2 and len(playerHeroes[player]) == 5:
+    elif activePlayer.gamemode() == 2 and len(playerHeroes[player]) == 5:
         tribute = int(input())
         playerHeroes[player][tribute] = playerHand[index]
         playerHand[player].pop(index)
@@ -1127,7 +1127,9 @@ def challenge() -> bool:
     mainRoll += "Titan Wyvern" in playerMonsters[activePlayer.current()]
     challengeRoll += "Titan Wyvern" in playerMonsters[player]
     mainRoll += modifier()
-    challengeRoll += modifier() #TODO make this into one function call
+    challengeRoll += modifier() 
+    #TODO make this ^ into one function call
+    # Ideally, both rolls are displayed and every player is asked once if they want to use a modifier, then they choose which one to modify
     if "Possessed Plush" in playerMonsters[player]:
         drawCard(player=player)
     if mainRoll < challengeRoll:

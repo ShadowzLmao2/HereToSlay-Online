@@ -6,10 +6,12 @@ heroAbilityUsed: bool = []
 discardPile = []
 
 class activePlayerClass:
-    def __init__(self,playerCount: int,activePlayer: int = 1):
+    def __init__(self,playerCount: int,activePlayer: int = 1, gamemode: int = 1):
         self.activePlayer = activePlayer
         self.playerCount = playerCount
         self.gameEnded = False
+        #1 is 1v1 or FFA, 2 is 2v2, 3 is Banner Quest, 4 is Here to Sleigh
+        self.gamemode = gamemode
 
     def updatePlayerCount(self,playerCount):
         self.playerCount = playerCount
@@ -23,6 +25,9 @@ class activePlayerClass:
             self.activePlayer += 1
         if testingPhase:
             print(f"After: {self.activePlayer}")
+
+    def gamemode(self):
+        return self.gamemode
 
     def current(self):
         return self.activePlayer

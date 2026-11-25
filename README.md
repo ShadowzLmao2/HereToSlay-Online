@@ -58,14 +58,18 @@ Chances of each roll
   
 Todo:
 - Tutorial
-- GUI - tkinter stuff
+- GUI - Pygame stuff
 - Internet Connection and p2p
-- Fix images (higher res) for:
-    - BQ Modifiers, all of Here to Sleigh
-- Banner Quest hero abilities (why, just why does it have to be like that)
+- Fix images (higher res) for all of Here to Sleigh
+- Banner Quest hero abilities (why, just why, does it have to be like that)
 - Create tests required to pass before PRing
+- Not much point implementing Sleigh and BQ gamemode
 
-Unsure if we should use cython or taichi
+Notes:
+- "Tokens" are used to tell what class a hero/leader is currently on a hero/leader that can change their class.
+- When Banner Quest is enabled, the game cannot be won by having 5/7 heroes of different classes. Only by slaying 3 monsters or having 3 banners
+- When Here to Sleigh is enabled, the game cannot be won by having 5/7 heroes of different classes. Only by slaying 3 monsters or having 3 good gifts
+- When winning a challenge, you can Regift or Exchange a gift
 
 Specific Ruling Clarified by Staff:
 - Leader abilities are all optional
@@ -93,6 +97,7 @@ Monster Bans: Mega Slime, Wandering Behemoth, Saffyre Phoenix, Venomous Gemini
 
 Ranked Rules:
 - 2 Players
+- No Banners
 - Each player gets a unique deck
 - Max 7 Heroes in a party
     - Trading Heroes happens reglardless of how many Heroes you have in your party, stealing fails if you have 7

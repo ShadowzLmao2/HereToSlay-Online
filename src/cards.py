@@ -1,8 +1,7 @@
-from enum import Enum #From enuxio?
+from enum import Enum
 from config import *
 #from card_images import *
 from ranked_banlist import *
-#The Leader effects when activated - will probably remove the non-activatable ones
 
 import sys
 sys.dont_write_bytecode = True
@@ -1126,6 +1125,107 @@ Cards = {
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice. +4 or -1 to that roll."
     },
+#Banner Quest Modifiers
+    "Bard Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/bardModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Bard,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Bard in your Party, +3 or -3 to that roll instead."
+    },
+    "Berserker Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/berserkerModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Berserker,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Berserker in your Party, +3 or -3 to that roll instead."
+    },
+    "Druid Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/druidModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Druid,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Druid in your Party, +3 or -3 to that roll instead."
+    },
+    "Fighter Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/fighterModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Card Type" : cardType.Modifier,
+        "Banner Quest Type" : heroClass.Fighter,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Fighter in your Party, +3 or -3 to that roll instead."
+    },
+    "Guardian Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/guardianModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Guardian,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Guardian in your Party, +3 or -3 to that roll instead."
+    },
+    "Necromancer Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/necromancerModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Necromancer,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Necromancer in your Party, +3 or -3 to that roll instead."
+    },
+    "Ranger Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/rangerModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Ranger,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Ranger in your Party, +3 or -3 to that roll instead."
+    },
+    "Thief Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/thiefModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Thief,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Thief in your Party, +3 or -3 to that roll instead."
+    },
+    "Warrior Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/warriorModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Warrior,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Warrior in your Party, +3 or -3 to that roll instead."
+    },
+    "Wizard Modifier" : {
+        "Image" : 'src/card_images/KSE/Cards/wizardModifier.png',
+        "Effect" : cardEffect.Modifier,
+        "Positive Effect" : 1,
+        "Negative Effect" : 1,
+        "Banner Quest Modifier" : True,
+        "Banner Quest Type" : heroClass.Wizard,
+        "Card Type" : cardType.Modifier,
+        "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Wizard in your Party, +3 or -3 to that roll instead."
+    },
 #Magic
     "Call to the Fallen" : {
         "Image" : 'src/card_images/BaseGame/Cards/callToTheFallen.png',
@@ -2101,7 +2201,7 @@ Cards = {
         "Card Type" : cardType.Hero,
         "Description" : "DRAW a card for each Item card equipped to a Hero card in your Party."
     },
-    "Silent Shield" : { #TODO
+    "Silent Shield" : {
         "Image" : 'src/card_images/WarriorsAndDruids/Cards/silentShield.png',
         "Class" : heroClass.Warrior,
         "Effect" : cardEffect.SilentShield,
