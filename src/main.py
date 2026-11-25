@@ -27,10 +27,11 @@ canModify = False
 activatedBanner, hunterBanner = False
 globalModifier = 0
 
-activePlayer = activePlayerClass(2)
 
 #Separate from the GUI, handles the main game once you enter a game with another player
 def startGame(test="") -> None:
+    winCount = updateDecks()
+    activePlayer = activePlayerClass(2, 1, mode, winCount)
     if testingPhase:
         print("\n___________________________________________________________________________________________________________________________________________________________________________________________________________")
         print("PreGame Phase started\n")
@@ -1653,6 +1654,31 @@ def reduceAP(APReduction: int = 1) -> None:
         print(f"AP: {AP}")
     return
 
+def updateDecks() -> None:
+    #Configs add cards to the deck in use
+    heroWinCount = 5
+    if WarriorsAndDruids:
+        monsterDeck.extend(wadMonsterDeck)
+        mainDeck.extend(wadDeck)
+        heroWinCount = 7
+    if BerserkersAndNecromancers:
+        monsterDeck.extend(banMonsterDeck)
+        mainDeck.extend(banDeck)
+        heroWinCount = 7
+    if DragonSorcerers:
+        monsterDeck.extend(dsMonsterDeck)
+        mainDeck.extend(dsDeck)
+    if MonsterExpansion:
+        monsterDeck.extend(moeDeck)
+    if HereToSleigh:
+        mainDeck.extend(htsDeck)
+    if BannerQuest:
+        monsterDeck.extend(baqMonsterDeck)
+        mainDeck.extend(baqDeck)
+    if ranked:
+        for i in range(0,len(rankedMonsterBanlist)):
+            monsterDeck.remove(rankedMonsterBanlist[i])
+    return heroWinCount
 #Stores the x and y values of a button, as when a button is hidden it loses said values
 class position:
     x = 0

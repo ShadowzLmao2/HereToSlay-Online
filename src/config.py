@@ -2,7 +2,7 @@ from enum import Enum #From enuxio?
 import sys
 sys.dont_write_bytecode = True
 testingPhase = True
-
+mode = 1
 WarriorsAndDruids  = False
 BerserkersAndNecromancers = False
 DragonSorcerers = False

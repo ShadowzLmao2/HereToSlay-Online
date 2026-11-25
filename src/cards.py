@@ -3126,28 +3126,6 @@ moeDeck = [ #Monster Expansion card list
     "Wandering Behemoth",
     "Wicked Sea Serpent"
     ]
-#Configs add cards to the deck in use
-if WarriorsAndDruids:
-    monsterDeck.extend(wadMonsterDeck)
-    mainDeck.extend(wadDeck)
-    heroWinCount = 7
-if BerserkersAndNecromancers:
-    monsterDeck.extend(banMonsterDeck)
-    mainDeck.extend(banDeck)
-    heroWinCount = 7
-if DragonSorcerers:
-    monsterDeck.extend(dsMonsterDeck)
-    mainDeck.extend(dsDeck)
-if MonsterExpansion:
-    monsterDeck.extend(moeDeck)
-if HereToSleigh:
-    mainDeck.extend(htsDeck)
-if BannerQuest:
-    monsterDeck.extend(baqMonsterDeck)
-    mainDeck.extend(baqDeck)
-if ranked:
-    for i in range(0,len(rankedMonsterBanlist)):
-        monsterDeck.remove(rankedMonsterBanlist[i])
 p1Deck = [] #Player 1's deck in Ranked
 p2Deck = [] #Player 2's deck in Ranked 
 shizuruDeck = [] #ShadowzLmao's Ranked Deck
