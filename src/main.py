@@ -59,7 +59,7 @@ class game():
             shuffle(mainDeck)
             if testingPhase:
                 print(f"Main Deck: {mainDeck}")
-            chooseLeader(self.playerCount)
+            self.chooseLeader(self.playerCount)
         #Everything regarding the monster deck. Banned cards in ranked are already removed
         if testingPhase:
             print("\nMonster Deck:")
@@ -1586,6 +1586,7 @@ class game():
                 if Cards[mainDeck[i]]["Card Type"] == type:
                     index = i
             playerHand[player].append(mainDeck[index])
+
 #Stores the x and y values of a button, as when a button is hidden it loses said values
 class position:
     x = 0
@@ -1593,6 +1594,5 @@ class position:
     def __init__(self, x, y):
         self.x = x
         self.y = y
-
 
 localGame = game(2)

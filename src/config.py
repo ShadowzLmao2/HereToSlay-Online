@@ -1,6 +1,6 @@
-from enum import Enum #From enuxio?
 import sys
 sys.dont_write_bytecode = True
+from enum import Enum
 testingPhase = True
 mode = 1
 WarriorsAndDruids  = False
@@ -18,10 +18,8 @@ if MonsterExpansion == False:
 askAllToModifyOrChallenge = True
 framerate = 120
 #Ranked
-ranked = False
 maxRankedCards = 60
 minRankedCards = 40
-heroWinCount = 5
 
 
 #Currently useless. I have yet to import the images and text for other supported languages
