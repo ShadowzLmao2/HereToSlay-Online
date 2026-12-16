@@ -109,13 +109,13 @@ class cardEffect(Enum):
     SoulboundGrimoire     = 21
     #Magic
         #Base Game
-    CallToTheFallen       = 23
-    CriticalBoost         = 24
-    DestructiveSpell      = 25
-    EnchantedSpell        = 26
-    EntanglingTrap        = 27
-    ForcedExchange        = 28
-    ForcefulWinds         = 29
+    CallToTheFallen       = 22
+    CriticalBoost         = 23
+    DestructiveSpell      = 24
+    EnchantedSpell        = 25
+    EntanglingTrap        = 26
+    ForcedExchange        = 27
+    ForcefulWinds         = 28
     WindsOfChange         = 30
         #Warriors and Druids
     BeastCall             = 31
@@ -268,54 +268,61 @@ class cardEffect(Enum):
     PotluckSurprise      = 165
     ReallyItchySweater   = 166
     WatchfulMedallion    = 167
-    WhiteElephant        = 22 #22 is unused, but I'm not fixing the list
-    relicAmp             = 168
-    synergyBoost         = 169
-
-
-    
+    WhiteElephant        = 168 
+    relicAmp             = 169
+    synergyBoost         = 170
+    boneBruiser          = 171
+    crushingCrusader     = 172
+    deftPaw              = 173
+    graveHowl            = 174
+    loopyLyricist        = 175
+    mysticalMelody       = 176
+    shadowStriker        = 177
+    thornBlade           = 178
+    ursineProtector      = 179
+    wildHooves           = 29  #29 is unused, but I'm not fixing the list
      
-#The effect of the monsters once you slay them
-class monsterEffect(Enum):
-    noEffect            = 0
-    abyssQueen          = 1
-    anuranCauldron      = 2
-    arcticAries         = 3
-    bloodwing           = 4
-    corruptedSabretooth = 5
-    crownedSerpent      = 6
-    darkDragonKing      = 7
-    dracos              = 8
-    malamammoth         = 9
-    megaSlime           = 10
-    orthus              = 11
-    rexMajor            = 12
-    terratuga           = 13
-    titanWyvern         = 14
-    warwornOwlbear      = 15
-    #WaD
-    feralDragon         = 16
-    muscipulaRex        = 17
-    #BaN
-    doombringer         = 18
-    reptilianRipper     = 19
-    #MoEx
-    ancientMegashark    = 20
-    clawedNightmare     = 21
-    dragonWasp          = 22
-    goretelodont        = 23
-    lumberingDemon      = 24
-    possessedPlush      = 25
-    reefRipper          = 26
-    saffyrePhoenix      = 27
-    scavengerGriffin    = 28
-    venomousGemini      = 29
-    voltclawLion        = 30
-    wanderingBehemoth   = 31
-    wickedSeaSerpent    = 32
-    #BanQ
-    chitinScourge       = 33
-    razorTongue         = 34
+#The effect of the monsters on your field
+# class monsterEffect(Enum):
+#     noEffect            = 0
+#     abyssQueen          = 1
+#     anuranCauldron      = 2
+#     arcticAries         = 3
+#     bloodwing           = 4
+#     corruptedSabretooth = 5
+#     crownedSerpent      = 6
+#     darkDragonKing      = 7
+#     dracos              = 8
+#     malamammoth         = 9
+#     megaSlime           = 10
+#     orthus              = 11
+#     rexMajor            = 12
+#     terratuga           = 13
+#     titanWyvern         = 14
+#     warwornOwlbear      = 15
+#     #WaD
+#     feralDragon         = 16
+#     muscipulaRex        = 17
+#     #BaN
+#     doombringer         = 18
+#     reptilianRipper     = 19
+#     #MoEx
+#     ancientMegashark    = 20
+#     clawedNightmare     = 21
+#     dragonWasp          = 22
+#     goretelodont        = 23
+#     lumberingDemon      = 24
+#     possessedPlush      = 25
+#     reefRipper          = 26
+#     saffyrePhoenix      = 27
+#     scavengerGriffin    = 28
+#     venomousGemini      = 29
+#     voltclawLion        = 30
+#     wanderingBehemoth   = 31
+#     wickedSeaSerpent    = 32
+#     #BanQ
+#     chitinScourge       = 33
+#     razorTongue         = 34
 
     
 #Party Leaders
@@ -476,7 +483,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.slay, #What happens when you roll or below the Lose roll
         "Win Roll"    : 1, #The number you need to roll or above to get the Win effect
         "Win Effect"  : monsterRollEffect.slay, #What happens when you roll or above the Win roll
-        "Effect"      : monsterEffect.noEffect, #The monster's effect - Probably will change a lot of them to
+        #"Effect"      : monsterEffect.noEffect, #The monster's effect - Probably will change a lot of them to
                                                 #noEffect because it will use the names instead
         "Description" : "None" #Its effect written on the card
     },
@@ -488,7 +495,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.abyssQueen,
+        #"Effect"      : monsterEffect.abyssQueen,
         "Description" : "Each time another player plays a Modifier card on one of your rolls, +1 to your roll."
     },
     "Anuran Cauldron" : {
@@ -499,7 +506,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 7,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.anuranCauldron,
+        #"Effect"      : monsterEffect.anuranCauldron,
         "Description" : "Each time you roll, +1 to your roll."
     },
     "Arctic Aries" : {
@@ -510,7 +517,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 10,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.arcticAries,
+        #"Effect"      : monsterEffect.arcticAries,
         "Description" : "Each time you successfully roll to use a Hero card's effect, you may DRAW a card."
     },
     "Bloodwing" : {
@@ -521,7 +528,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.bloodwing,
+        #"Effect"      : monsterEffect.bloodwing,
         "Description" : "Each time another player CHALLENGES you, that player must DISCARD a card."
     },
     "Corrupted Sabretooth" : {
@@ -532,7 +539,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.corruptedSabretooth,
+        #"Effect"      : monsterEffect.corruptedSabretooth,
         "Description" : "Each time you would DESTROY a Hero card, you may STEAL that Hero card instead."
     },
     "Crowned Serpent" : {
@@ -543,7 +550,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 10,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.crownedSerpent,
+        #"Effect"      : monsterEffect.crownedSerpent,
         "Description" : "Each time any player (including you) plays a Modifier card, you may DRAW a card."
     },
     "Dark Dragon King" : {
@@ -554,7 +561,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discard,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.darkDragonKing,
+        #"Effect"      : monsterEffect.darkDragonKing,
         "Description" : "Each time you roll for a Hero card's effect, +1 to your roll."
     },
     "Dracos" : {
@@ -565,7 +572,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.slay,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.sacrifice,
-        "Effect"      : monsterEffect.dracos,
+        #"Effect"      : monsterEffect.dracos,
         "Description" : "Each time a Hero card in your Party is destroyed, you may DRAW a card."
     },
     "Malamammoth" : {
@@ -576,7 +583,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discard,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.malamammoth,
+        #"Effect"      : monsterEffect.malamammoth,
         "Description" : "Each time you DRAW an Item card, you may play it immediately."
     },
     "Mega Slime" : {
@@ -587,7 +594,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.megaSlime,
+        #"Effect"      : monsterEffect.megaSlime,
         "Description" : "You may spend an extra action point on each of your turns."
     },
     "Orthus" : {
@@ -598,7 +605,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discard,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.orthus,
+        #"Effect"      : monsterEffect.orthus,
         "Description" : "Each time you DRAW a Magic card, you may play it immediately."
     },
     "Rex Major" : {
@@ -609,7 +616,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discard,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.rexMajor,
+        #"Effect"      : monsterEffect.rexMajor,
         "Description" : "Each time you DRAW a Modifier card, you may reveal it and DRAW a second card."
     },
     "Terratuga" : {
@@ -620,7 +627,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 11,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.terratuga,
+        #"Effect"      : monsterEffect.terratuga,
         "Description" : "Your Hero cards cannot be destroyed."
     },
     "Titan Wyvern" : {
@@ -631,7 +638,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discard,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.titanWyvern,
+        #"Effect"      : monsterEffect.titanWyvern,
         "Description" : "Each time you roll for a Challenge card, +1 to your roll."
     },
     "Warworn Owlbear" : {
@@ -642,7 +649,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discard,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.warwornOwlbear,
+        #"Effect"      : monsterEffect.warwornOwlbear,
         "Description" : "Item cards you play cannot be challenged."
     },
     #Warriors and Druids Monsters
@@ -654,7 +661,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.feralDragon,
+        #"Effect"      : monsterEffect.feralDragon,
         "Description" : "Each time any player sacrifices a card, DRAW a card."
     },
     "Muscipula Rex" : {
@@ -665,7 +672,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 10,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.muscipulaRex,
+        #"Effect"      : monsterEffect.muscipulaRex,
         "Description" : "Once per turn on your turn, you may DRAW a card without spending an action point."
     },
     #Berserkers and Necromancers Monsters
@@ -677,7 +684,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discardHand,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.doombringer,
+        #"Effect"      : monsterEffect.doombringer,
         "Description" : "Each time you SACRIFICE a card, you may choose a card from the discard pile, add it to your hand."
     },
     "Reptilian Ripper" : {
@@ -688,7 +695,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrificeTwo,
         "Win Roll"    : 7,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.reptilianRipper,
+        #"Effect"      : monsterEffect.reptilianRipper,
         "Description" : "Each time you roll to ATTACK a Monster card, +2 to your roll."
     },
     "Ancient Megashark" : {
@@ -700,7 +707,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.ancientMegashark,
+        #"Effect"      : monsterEffect.ancientMegashark,
         "Description" : "Each time you roll to ATTACK a Monster card, +1 to that roll."
     },
     "Clawed Nightmare" : {
@@ -713,7 +720,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.clawedNightmare,
+        #"Effect"      : monsterEffect.clawedNightmare,
         "Description" : "Each time you end your turn with no cards in your hands, you may pull 2 cards from another player's hand."
     },
     "Dragon Wasp" : {
@@ -725,7 +732,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 7,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.dragonWasp,
+        #"Effect"      : monsterEffect.dragonWasp,
         "Description" : "Each time one of your Hero cards would be sacrificed or destroyed, you may DISCARD 2 cards instead."
     },
     "Goretelodont" : {
@@ -738,7 +745,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.goretelodont,
+        #"Effect"      : monsterEffect.goretelodont,
         "Description" : "Each time you end your turn with no cards in your hand, you may DRAW 3 cards."
     },
     "Lumbering Demon" : {
@@ -750,7 +757,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.lumberingDemon,
+        #"Effect"      : monsterEffect.lumberingDemon,
         "Description" : "Each time you would DRAW a card, you may DRAW 2 cards and DISCARD a card instead."
     },
     "Possessed Plush" : {
@@ -763,7 +770,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 7,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.possessedPlush,
+        #"Effect"      : monsterEffect.possessedPlush,
         "Description" : "Each time you play a Challenge card, DRAW a card."
     },
     "Reef Ripper" : {
@@ -774,7 +781,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.slay,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.sacrifice,
-        "Effect"      : monsterEffect.reefRipper,
+        #"Effect"      : monsterEffect.reefRipper,
         "Description" : "Each time you unsuccessfully roll to use a Hero card's effect, you may DRAW a card."
     },
     "Saffyre Phoenix" : {
@@ -786,7 +793,7 @@ Monsters = {
         "Win Roll"    : 13,
         "Win Effect"  : monsterRollEffect.slay,
         "Roll Effect" : rollEffect.saffyrePhoenix,
-        "Effect"      : monsterEffect.saffyrePhoenix, #Remember to add the +2 per Hero bonus
+        #"Effect"      : monsterEffect.saffyrePhoenix, #Remember to add the +2 per Hero bonus
         "Description" : "Each time one of your Hero cards is sacrificed or destroyed, you may play a Hero card from your hand immediately."
     },
     "Scavenger Griffin" : {
@@ -799,7 +806,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.scavengerGriffin,
+        #"Effect"      : monsterEffect.scavengerGriffin,
         "Description" : "Each time you end your turn with no cards in your hand, you may STEAL a Hero card."
     },
     "Venomous Gemini" : {
@@ -810,7 +817,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 7,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.venomousGemini,
+        #"Effect"      : monsterEffect.venomousGemini,
         "Description" : "Venomous Gemini counts for 2 Monsters."
     },
     "Voltclaw Lion" : {
@@ -823,7 +830,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 7,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.voltclawLion,
+        #"Effect"      : monsterEffect.voltclawLion,
         "Description" : "Each time you play a Magic card, DRAW a card."
     },
     "Wandering Behemoth" : {
@@ -834,7 +841,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 10,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.wanderingBehemoth, #remember to add the +1 per Hero bonus
+        #"Effect"      : monsterEffect.wanderingBehemoth, #remember to add the +1 per Hero bonus
         "Description" : "Each time one of your Hero cards is sacrificed or destroyed, you may DRAW a card."
     },
     "Wicked Sea Serpent" : {
@@ -847,7 +854,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 7,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.wickedSeaSerpent,
+        #"Effect"      : monsterEffect.wickedSeaSerpent,
         "Description" : "Each time you play an Item card, DRAW a card."
     },
     #Banner Quest Monsters
@@ -859,7 +866,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.sacrifice,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.chitinScourge,
+        #"Effect"      : monsterEffect.chitinScourge,
         "Description" : "Each time another player rolls to ATTACK a Monster card, -1 to that roll."
     },
     "Razor Tongue" : {
@@ -870,7 +877,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discard,
         "Win Roll"    : 9,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.razorTongue,
+        #"Effect"      : monsterEffect.razorTongue,
         "Description" : "Each time another player discards any number of cards, DRAW a card."
     },
     #Dragon Sorcerers Monsters
@@ -882,7 +889,7 @@ Monsters = {
         "Lose Effect" : monsterRollEffect.discardTwo,
         "Win Roll"    : 8,
         "Win Effect"  : monsterRollEffect.slay,
-        "Effect"      : monsterEffect.razorTongue,
+        #"Effect"      : monsterEffect.razorTongue,
         "Description" : "Each time you DRAW a Challenge card, you may DISCARD it and DRAW 2 cards."
     }
 }
