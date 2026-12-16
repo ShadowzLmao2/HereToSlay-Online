@@ -1,7 +1,7 @@
 from cards import *
 #from card_images import *
 #from config import *
-discardPile = []
+discardPile: list = []
 playerEffects = [
     [],
     [],
