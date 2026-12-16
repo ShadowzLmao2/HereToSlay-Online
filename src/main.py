@@ -3,7 +3,6 @@ sys.dont_write_bytecode = True
 
 from config import *
 from cards import *
-from active_player import *
 from functions import *
 from strings import *
 #lazy import tutorial
@@ -400,10 +399,10 @@ class game():
                 if testingPhase:
                     print(f"Drew {firstDraw} and {secondDraw}")
                 if Cards[firstDraw]["Effect"] == cardEffect.Challenge:
-                    revealCard(-2,player)
+                    self.revealCard(-2,player)
                     self.destroy(chooseHero(),self.choosePlayer(),player)
                 elif Cards[secondDraw]["Effect"] == cardEffect.Challenge:
-                    revealCard(-1,player)
+                    self.revealCard(-1,player)
                     self.destroy(chooseHero(),self.choosePlayer(),player)
             case cardEffect.QiBear:
                 count = int(input())
@@ -1587,6 +1586,10 @@ class game():
         self.discardPile = []
         shuffle(mainDeck)
 
+    def revealCard(self, index: int, player: int) -> None:
+        print(self.playerHand[player][index])
+        return
+    
 #Stores the x and y values of a button, as when a button is hidden it loses said values
 class position:
     x = 0

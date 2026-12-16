@@ -9,6 +9,12 @@ from functions import *
 from main import *
 from random import randint, shuffle
 
+'''
+NOTE: Since I moved turned all of the functions into class functions, none of the following tests actually work.
+Also, this file is not going to be used for testing after I make all of the tests in pass_tests.py.
+This file, afterall, was originally intended for me to test functions quickly to see if they work the way I wanted them to.
+'''
+
 #ranked = True
 
 def testPullCard() -> None:

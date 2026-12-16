@@ -2,7 +2,6 @@ import sys
 sys.dont_write_bytecode = True
 from enum import Enum
 testingPhase = True
-mode = 1
 WarriorsAndDruids  = False
 BerserkersAndNecromancers = False
 DragonSorcerers = False

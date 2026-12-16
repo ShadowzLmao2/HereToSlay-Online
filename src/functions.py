@@ -2,7 +2,6 @@ import sys
 sys.dont_write_bytecode = True
 
 from config import *
-from active_player import *
 from random import randint, shuffle, getrandbits
 from cards import *
 from strings import *
@@ -25,13 +24,9 @@ def flipCoin(count: int = 1, stopOnTails: bool = False):
         return headCount
 
 def chooseHero() -> int:
-    index = int(input())
+    index = int(input("Choose a hero: "))
     return index
 
 def askPlayer(output: str = "") -> bool: #A yes or no prompt
     if bool(input(output)): return True
     return False
-
-def revealCard(index: int, player: int) -> None:
-    print(playerHand[player][index])
-    return

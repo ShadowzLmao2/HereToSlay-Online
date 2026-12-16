@@ -18,7 +18,7 @@ Categories:
 
 Other Potential Categories - Inputs, End of Turn effects
 '''
-def runAllTests() -> bool:
+def runAllTests() -> tuple[bool, str]:
     allTestsPassed: bool = False
     for i in range(0,100):
         #if not ...
