@@ -35,9 +35,3 @@ def askPlayer(output: str = "") -> bool: #A yes or no prompt
 def revealCard(index: int, player: int) -> None:
     print(playerHand[player][index])
     return
-
-def shuffleGYintoDeck() -> None:
-    mainDeck.extend(discardPile)
-    discardPile = []
-    shuffle(mainDeck)
-    return
