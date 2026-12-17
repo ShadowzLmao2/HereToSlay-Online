@@ -11,8 +11,8 @@ MonsterExpansion = False
 KSEandLimited = False
 maxHeroes = 5 + WarriorsAndDruids + BerserkersAndNecromancers
 autoUnicornIn1v1 = True
-ExtraEnemyMonsterSlot = True
-if MonsterExpansion == False:
+ExtraEnemyMonsterSlot = False #TODO
+if MonsterExpansion == True:
     ExtraEnemyMonsterSlot = True
 askAllToModifyOrChallenge = True
 framerate = 120

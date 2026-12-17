@@ -22,14 +22,14 @@ class gameEngine:
         self.font = pygame.font.Font(size=34)
         self.clicked = False
         screen = pygame.display.set_mode((1280,720))
-        self.clock = pygame.time.clock()
+        self.clock = pygame.time.Clock()
         self.state_timer = 0
         self.running = True
         self.info = pygame.display.Info()
         
     def run(self):
         while self.running:
-            deltaTime = self.clock.tick(framerate)/100.0
+            deltaTime = self.clock.tick(framerate)/1000
             self.handleInput()
             self.update(deltaTime)
             self.render()
@@ -41,7 +41,7 @@ class gameEngine:
                     test(screen, all_sprites)
             # flip() the display to put your work on screen
             pygame.display.flip()
-        pygame.quit
+        pygame.quit()
         pass
 
     def handleInput(self):
@@ -79,10 +79,11 @@ screen = pygame.display.set_mode((1280,720), pygame.RESIZABLE, pygame.SCALED)
 #screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
 
 card = "Abyss Queen"
-background = MonsterCard(Cards[card]["Image"],200,280,0,0)
+background = MonsterCard(Monsters[card]["Image"],200,280,0,0)
 #background = MonsterCard(0,200,280,0,0)
 button = Button(400,400,100,100,lambda:background.fetch_image(card),(128,128,128))
 
+#TODO initialize a font for textbox
 textBox = TextBox(200,400,"this is a sign",100,40)
 
 #screen.blit(background, (0, 0))

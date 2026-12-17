@@ -49,7 +49,7 @@ class Server:
 
 
     def run(self):
-        threading.thread(target=self.connection_listen_loop).start() #Starts looking for players to join
+        threading.Thread(target=self.connection_listen_loop).start() #Starts looking for players to join
         try:
             while True:
                 time.sleep(0.05)

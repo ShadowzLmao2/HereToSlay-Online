@@ -250,9 +250,9 @@ class cardEffect(Enum):
     Evergreen          = 150
     HollyJolly         = 151
 
-    FreshlySharpenedSkates = 150
-    MilkAndCookies         = 151
-    Gift                   = 152
+    FreshlySharpenedSkates = 152
+    MilkAndCookies         = 153
+    Gift                   = 29 #29 is unused, but I'm not fixing the list. Also, rewriting this was convenient. sorry
     #Gifts
     BagOfHoldingGifts    = 154
     EZMixPotions         = 155
@@ -280,7 +280,10 @@ class cardEffect(Enum):
     shadowStriker        = 177
     thornBlade           = 178
     ursineProtector      = 179
-    wildHooves           = 29  #29 is unused, but I'm not fixing the list
+    wildHooves           = 180
+
+    howlOfTheDead        = 181
+    reigningKing         = 182
      
 #The effect of the monsters on your field
 # class monsterEffect(Enum):
@@ -2709,9 +2712,27 @@ Cards = {
         "Second Description" : "When this card enters your Party, add a Warrior token to it.",
         "Description" : "Switch this Hero card's class from Druid to Warrior or from Warrior to Druid."
     },
-
-
+    #Vinyl Exclusive Cards
+    "Howl of the Dead" : {
+        "Image" : 'src/card_images/KSE/VinylExclusives/howlOfTheDead.png',
+        "Class" : heroClass.Necromancer,
+        "Effect" : cardEffect.howlOfTheDead,
+        "Effect Roll" : 7,
+        "Card Type" : cardType.Hero,
+        "Second Description" : "When this card enters your Party, add a Warrior token to it.",
+        "Description" : "DISCARD a Hero or Item card. If you DISCARD a Hero card, DESTROY a Hero card. If you DISCARD an Item card, add a Hero card from the discard pile to your hand."
+    },
+    "Reigning King" : {
+        "Image" : 'src/card_images/KSE/VinylExclusives/reigningKing.png',
+        "Class" : heroClass.Berserker,
+        "Effect" : cardEffect.reigningKing,
+        "Effect Roll" : 11,
+        "Card Type" : cardType.Hero,
+        "Second Description" : "When this card enters your Party, add a Warrior token to it.",
+        "Description" : "Choose a Class, DESTROY all Hero cards of that Class."
+    },
 }
+
 #Banners
 Banners = {
     "None" : {
@@ -3115,14 +3136,14 @@ monsterDeck = [ #Base Game list of Monsters
     "Warworn Owlbear"
     ]
 wadMonsterDeck = ["Feral Dragon","Muscipula Rex"]    #Monsters from Warriors and Druids
-banMonsterDeck = ["Doom Bringer","Reptilian Ripper"] #Monsters from Berserkers and Necromancers
+banMonsterDeck = ["Doombringer","Reptilian Ripper"] #Monsters from Berserkers and Necromancers
 dsMonsterDeck = ["Calamity Mongrel"]                 #Monsters from Dragon Sorcerers
 baqMonsterDeck = ["Chitin Scourge","Razor Tongue"]  #Monsters from Banner Quest
 moeDeck = [ #Monster Expansion card list
     "Ancient Megashark",
     "Clawed Nightmare",
     "Dragon Wasp",
-    "Gortelodont",
+    "Goretelodont",
     "Lumbering Demon",
     "Possessed Plush",
     "Reef Ripper",
