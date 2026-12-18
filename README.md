@@ -4,20 +4,21 @@ Make sure you have Python and pip downloaded. Run the commands
 `python --version`  
 `pip --version`  
 If you have an older version of Python, you can update it by running the Python install manager and launching it.
-If you have an older version of Pip, run `py -m pip install --upgrade pip` 
+If you have an older version of Pip, run `python -m pip install --upgrade pip`. You can try using `py` or `python3` instead of `python` if that doesn't work.  
 and if both return a version number, then you are good. If not, install Python from the official website or from the Microsoft Store. Then, install pip by clicking on this link and running the file: https://bootstrap.pypa.io/pip/pip.pyz  
  
-Once that's done, you need to install Pygame. Run `pip install pygame`
-If you already have it downloaded, you can run `pip install pygame --upgrade` to update it instead.
+Once that's done, you need to install Pygame. Run `pip install pygame` or `pip install pygame-ce` if that doesn't work.  
+If you already have it downloaded, you can run `pip install pygame --upgrade` to update it instead. Use `pip install pygame-ce -- upgrade` if you used -ce when you installed.  
+You'll need to repeat the same process for pygame_gui, so you can run `pip install pygame_gui` or `pip install pygame_gui --upgrade` in your terminal.  
 
-To get Cython working, run `pip install Cython`
+To get Cython working, run `pip install Cython` - it also works with a lowercase 'c'
 You can instead update Taichi by running `pip install --upgrade Cython`
-In the windows search bar, search "Use developer features", and under terminal, enable "Enable sudo"
+In the windows search bar, search "Use developer features", and under terminal, make sure "Enable sudo" is on.  
   
-To run the game, go into powershell (or python if it works for you) and run draw.py (go into the src folder with the cd command and type `python run.py`)  
+To run the game, go into terminal (or a python terminal or any IDE if that works for you) and run draw.py (go into the src folder with the cd command and type `python run.py`)  
   
 An online port of Here to Slay by UnstableGames. Go to https://unstablegames.com/collections/here-to-slay to purchase the original game. This port aims to include customizable decks per person with a ranked gamemode and the standard game with all Expansions selectable. It also includes all Expansions and Kickstarter cards. 1v1 and 2v2 ranked modes will be made available. FFA and 2v2 quickplays will also be made.  
-Note that the Banner Quest Expansion will not be added to this project until late June 2026, which is when I will obtain the cards in real life, or if they are added to the Here to Slay wiki then I will add them sooner.  
+Check out https://gamefound.com/en/projects/unstable-games/here-to-slay-dungeons/playnow?ref=creator_update to try out Here To Slay DUNGEONS online.  
 Chances of each roll  
 2  : 1/36  | 2.78%  
 3  : 2/36  | 5.56%  
@@ -71,15 +72,16 @@ Notes:
 - When Here to Sleigh is enabled, the game cannot be won by having 5/7 heroes of different classes. Only by slaying 3 monsters or having 3 good gifts
 - When winning a challenge, you can Regift or Exchange a gift
 
-Specific Ruling Clarified by Staff:
-- Leader abilities are all optional
-- Terratuga + Corrupted Sabretooth has the effect of the Hero not being destroyed and not stolen
-- Saffyre Phoenix can activate on the opponent's turn and you can use the roll effect
-- All effects in the End Phase activate in the order the player chooses
-- There is no limit to party size
-- Items can be played on other players' heroes
-- Items go with Heroes (ie. if stolen, the item is stolen too)
+Specific Ruling Clarified by Staff: 
+- Leader abilities are all optional  
+- Terratuga + Corrupted Sabretooth has the effect of the Hero not being destroyed and not stolen  
+- Saffyre Phoenix can activate on the opponent's turn and you can use the roll effect  
+- All effects in the End Phase activate in the order the player chooses  
+- There is no limit to party size  
+- Items can be played on other players' heroes  
+- Items go with Heroes (ie. if stolen, the item is stolen too)  
 - Boston Terror can be used on a player with no cards in hand  
+- *Bard banner shouldn't let you use a hero effect you already activated (not 100% certain answer)
 
 1v1 Casual Rules:
 Leader Bans: The Shadow Claw

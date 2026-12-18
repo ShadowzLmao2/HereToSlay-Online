@@ -2553,7 +2553,7 @@ Cards = {
         "Description" : "DRAW a card and spend an extra action point this turn."
     },
     "Prancer" : {
-        "Image" : '',
+        "Image" : 'src/card_images/HereToSleigh/Cards/Prancer.png',
         "Class" : heroClass.Ranger,
         "Effect" : cardEffect.Prancer,
         "Effect Roll" : 11,
@@ -2585,7 +2585,7 @@ Cards = {
         "Description" : "REGIFT or EXCHANGE a Gift card."
     },
     "Evergreen" : {
-        "Image" : '',
+        "Image" : 'src/card_images/HereToSleigh/Cards/Evergreen.png',
         "Class" : heroClass.Wizard,
         "Effect" : cardEffect.Evergreen,
         "Effect Roll" : 10,
@@ -2603,7 +2603,7 @@ Cards = {
     
     #Banner Quest
     "Bone Bruiser" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/boneBruiser.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/boneBruiser.png',
         "Class" : heroClass.Necromancer,
         "Secondary Class" : heroClass.Berserker,
         "Token Type" : heroClass.Necromancer,
@@ -2614,7 +2614,7 @@ Cards = {
         "Description" : "Switch this Hero card's class from Necromancer to Berserker or from Berserker to Necromancer."
     },
     "Crushing Crusader" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/crushingCrusader.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/crushingCrusader.png',
         "Class" : heroClass.Guardian,
         "Secondary Class" : heroClass.Fighter,
         "Token Type" : heroClass.Guardian,
@@ -2625,7 +2625,7 @@ Cards = {
         "Description" : "Switch this Hero card's class from Guardian to Fighter or from Fighter to Guardian"
     },
     "Deft Paw" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/deftPaw.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/deftPaw.png',
         "Class" : heroClass.Ranger,
         "Secondary Class" : heroClass.Thief,
         "Token Type" : heroClass.Ranger,
@@ -2636,7 +2636,7 @@ Cards = {
         "Description" : "Switch this Hero card's class from Ranger to Thief or from Thief to Ranger."
     },
     "Grave Howl" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/graveHowl.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/graveHowl.png',
         "Class" : heroClass.Berserker,
         "Secondary Class" : heroClass.Necromancer,
         "Token Type" : heroClass.Berserker,
@@ -2647,7 +2647,7 @@ Cards = {
         "Description" : "Switch this Hero card's class from Berserker to Necromancer or from Necromancer to Berserker."
     },
     "Loopy Lyricist" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/loopyLyricist.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/loopyLyricist.png',
         "Class" : heroClass.Bard,
         "Secondary Class" : heroClass.Wizard,
         "Token Type" : heroClass.Bard,
@@ -2658,7 +2658,7 @@ Cards = {
         "Description" : "Switch this Hero car's class from Bard to Wizard or from Wizard to Bard."
     },
     "Mystical Melody" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/mysticalMelody.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/mysticalMelody.png',
         "Class" : heroClass.Wizard,
         "Secondary Class" : heroClass.Bard,
         "Token Type" : heroClass.Wizard,
@@ -2669,7 +2669,7 @@ Cards = {
         "Description" : "Switch this Hero card's class from Wizard to Bard or from Bard to Wizard."
     },
     "Shadow Striker" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/shadowStriker.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/shadowStriker.png',
         "Class" : heroClass.Thief,
         "Secondary Class" : heroClass.Ranger,
         "Token Type" : heroClass.Thief,
@@ -2680,7 +2680,7 @@ Cards = {
         "Description" : "Switch this Hero card's class from Thief to Ranger or from Ranger to Thief."
     },
     "Thorn Blade" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/thornBlade.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/thornBlade.png',
         "Class" : heroClass.Warrior,
         "Secondary Class" : heroClass.Druid,
         "Token Type" : heroClass.Warrior,
@@ -2691,7 +2691,7 @@ Cards = {
         "Description" : "Switch this Hero card's class from Warrior to Druid or from Druid to Warrior."
     },
     "Ursine Protector" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/ursineProtector.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/ursineProtector.png',
         "Class" : heroClass.Fighter,
         "Secondary Class" : heroClass.Guardian,
         "Token Type" : heroClass.Fighter,
@@ -2702,7 +2702,7 @@ Cards = {
         "Description" : "Switch this Hero card's class from Fighter to Guardian or from Guardian to Fighter"
     },
     "Wild Hooves" : {
-        "Image" : 'src/card_images/HereToSleigh/Cards/wildHooves.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/wildHooves.png',
         "Class" : heroClass.Warrior,
         "Secondary Class" : heroClass.Druid,
         "Token Type" : heroClass.Warrior,
@@ -3154,6 +3154,3 @@ moeDeck = [ #Monster Expansion card list
     "Wandering Behemoth",
     "Wicked Sea Serpent"
     ]
-p1Deck = [] #Player 1's deck in Ranked
-p2Deck = [] #Player 2's deck in Ranked 
-shizuruDeck = [] #ShadowzLmao's Ranked Deck

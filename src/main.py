@@ -23,11 +23,13 @@ class game():
         self.activePlayer = 1
         self.ranked = ranked
         self.running = running
-        self.heroAbilityUsed: list[bool] = []
+        self.heroAbilityUsed: list[list[bool]] = [[False],[False],[False],[False],[False],[False],[False]]
         self.leaderAbilityUsed = False
         self.gameEnded = False
         #Game State Variables
         self.discardPile = []
+        self.p1Discard = [] #Used for Ranked
+        self.p2Discard = [] #Used for Ranked
         self.playerLeaders = {1 : "None", 2 : "None", 3 : "None", 4 : "None", 5 : "None", 6 : "None"}
         self.unstableUnicornTarget = {1 : 1, 2 : 2, 3 : 3, 4 : 4, 5 : 5, 6 : 6}
         self.playerMonsters = [[],[],[],[],[],[],[]]
@@ -49,6 +51,18 @@ class game():
         self.AP = 3
         #Function Declarations
         self.winCountReq = self.updateDecks() #Removes banned cards
+        self.WarriorsAndDruids  = False
+        self.BerserkersAndNecromancers = False
+        self.DragonSorcerers = False
+        self.BannerQuest = False
+        self.HereToSleigh = False
+        self.KSEandLimited = False
+        self.MonsterExpansion = False
+        self.ExtraEnemyMonsterSlot = self.MonsterExpansion
+
+        #Debug
+        self.manualControlMode = False
+        self.testingPhase = True
 
     def incrementPlayer(self):
         if not self.turnCount == 1:
@@ -58,21 +72,21 @@ class game():
                 self.activePlayer += 1
 
     def startGame(self):
-        if testingPhase:
+        if self.testingPhase:
             print("PreGame Phase started\n")
 
         if self.ranked:
-            shuffle(p1Deck)
-            shuffle(p2Deck)
+            # shuffle(p1Deck)
+            # shuffle(p2Deck)
             #Determines who goes first. Flips a coin for which player
             if not flipCoin(): self.incrementPlayer()
         else:      
             shuffle(mainDeck)
-            if testingPhase:
+            if self.testingPhase:
                 print(f"Main Deck: {mainDeck}")
             self.chooseLeader(self.playerCount)
         #Everything regarding the monster deck. Banned cards in ranked are already removed
-        if testingPhase:
+        if self.testingPhase:
             print("\nMonster Deck:")
         shuffle(monsterDeck)
         self.drawMonsterCard(3)
@@ -87,15 +101,13 @@ class game():
     def main(self) -> None:
         while not self.gameEnded:
             #Start of Turn
-            if testingPhase:
+            if self.testingPhase:
                 print(f"Player {self.activePlayer} turn started")
-            for i in range(0,len(self.playerHeroes[self.activePlayer])):
-                self.heroAbilityUsed.append(False)
             self.startTurn() 
             self.chooseAction() #Waits for input
 
             #End of Turn
-            if testingPhase:
+            if self.testingPhase:
                 print(f"Player {self.activePlayer} End Phase started")
             if str(input()) == "end":
                 self.endGame()#"Test",1)
@@ -133,17 +145,17 @@ class game():
         self.AP = 3
         if "Mega Slime" in self.playerMonsters[self.activePlayer]: self.AP += 1
 
-        if testingPhase:
+        if self.testingPhase:
             print("Turn Number:", self.turnCount)
             #if turnCount > 1:
                 #print(f"Start of turn effect: {self.playerLeaders[self.activePlayer]["Start of Turn"]}")
         if (Leaders[self.playerLeaders[self.activePlayer]]["Start of Turn"] and self.turnCount != 0): #Only for the KickStarter leaders and Individual Exclusive leaders
             self.leaderTypeSwitch(self.activePlayer,self.playerCount)
-            if testingPhase:
+            if self.testingPhase:
                 print(f"{self.playerLeaders[self.activePlayer]}: {self.leaderCurrentType[self.activePlayer]}")
         for hero in range(0,len(self.playerHeroes[self.activePlayer])): #setup stuff, to make it easier
-            if len(self.heroAbilityUsed) <= hero: self.heroAbilityUsed.append(False)
-            else: self.heroAbilityUsed[hero] = False
+            if len(self.heroAbilityUsed[self.activePlayer]) <= hero: self.heroAbilityUsed[self.activePlayer].append(False)
+            else: self.heroAbilityUsed[self.activePlayer][hero] = False
 
     def endGame(self):
         # if typeOfWin == "Classes":
@@ -169,7 +181,7 @@ class game():
                 case "redraw":
                     self.discardDraw()
                 case "atk":
-                    self.attack()
+                    self.attack(self.activePlayer)
                 case "leader":
                     self.activateLeaderAbility()
                 case "play":
@@ -203,7 +215,7 @@ class game():
                 target = int(input(targetStr))
                 index = int(input())
                 self.playItem(index, self.playerHand[self.activePlayer][card],target)
-        if testingPhase:
+        if self.testingPhase:
             print(self.playerHand[self.activePlayer])
 
     def activateLeaderAbility(self) -> None:
@@ -241,11 +253,10 @@ class game():
             match(banner):
                 case "Bard Banner":
                     self.discardSpecific(self.activePlayer)
-                    self.activatedBanner = True
                     self.activateHeroAbility(self.activePlayer,int(input()))
                 case "Berserker Banner":
                     self.discardSpecific(self.activePlayer,count=3)
-                    self.attack(True)
+                    self.attack(self.activePlayer,True)
                 case "Druid Banner":
                     self.discardSpecific(self.activePlayer,count=2)
                     self.drawCard(self.activePlayer,2)
@@ -263,7 +274,7 @@ class game():
                     self.drawCard(self.activePlayer)
                 case "Thief Banner":
                     self.discardSpecific(self.activePlayer,count=3)
-                    self.stealHero(playerTarget = self.choosePlayer())
+                    self.stealHero(player,self.choosePlayer())
                 case "Warrior Banner":
                     self.discardSpecific(self.activePlayer)
                     self.playItem(int(input()),self.playerHand[self.activePlayer][index],self.activePlayer)
@@ -293,7 +304,7 @@ class game():
         #Swap the items
         self.heroItems[target][index],self.heroItems[self.activePlayer][selfTarget] = self.heroItems[self.activePlayer][selfTarget],self.heroItems[target][index]
 
-    def attack(self,dontLoseAP: bool = False) -> None:
+    def attack(self, player: int, dontLoseAP: bool = False) -> None:
         #TODO you can technically attack when it isn't your turn, so the function needs to require a player input. 
         #This happens when Saffyre Phoenix activates and plays a hero. What a stupid card.
         #dontLoseAP is for the one or two cards that immediately cause you to attack a monster.
@@ -301,27 +312,25 @@ class game():
             print("Not enough AP")
             return
         monster = chooseMonster()
-        if not self.checkAtkRequirements(self.monsterField[monster]) and not "Nimble Gray" in self.playerEffects[self.activePlayer]:
+        if not self.checkAtkRequirements(self.monsterField[monster]) and not "Nimble Gray" in self.playerEffects[player]:
             print("Doesn't meet Party Requirements")
             return
         if not dontLoseAP:
             self.AP -= 2
-        diceRoll = self.rollDice(self.activePlayer)
-        diceRoll += (self.playerLeaders[self.activePlayer] == "Divine Arrow" or (self.playerLeaders[self.activePlayer] == "Unstable Unicorn" and self.playerLeaders[self.unstableUnicornTarget[self.activePlayer]] == "Divine Arrow"))
-        if "Reptilian Ripper" in self.playerMonsters[self.activePlayer]:
+        diceRoll = self.rollDice(player)
+        diceRoll += (self.playerLeaders[player] == "Divine Arrow" or (self.playerLeaders[player] == "Unstable Unicorn" and self.playerLeaders[self.unstableUnicornTarget[player]] == "Divine Arrow"))
+        if "Reptilian Ripper" in self.playerMonsters[player]:
             diceRoll += 2
-        if "Ancient Megashark" in self.playerMonsters[self.activePlayer]:
+        if "Ancient Megashark" in self.playerMonsters[player]:
             diceRoll += 1
-        if "Critical Fang" in self.playerEffects[self.activePlayer]:
+        if "Critical Fang" in self.playerEffects[player]:
             diceRoll += 4
         for player in range(1,self.playerCount+1): #Checks all player parties
-            if player == self.activePlayer: #Don't apply the negative to yourself
+            if player == player: #Don't apply the negative to yourself
                 continue
             if "Chitin Scourge" in self.playerMonsters[player]:
                 diceRoll -= 1
-        if testingPhase:
-            diceRoll = 12
-        if not self.hunterBanner and "Hunter Banner" in self.playerBanners[self.activePlayer]:
+        if not self.hunterBanner and "Hunter Banner" in self.playerBanners[player]:
             if bool(input()):
                 diceRoll += 1
                 self.hunterBanner = True
@@ -332,38 +341,34 @@ class game():
             effect = Monsters[self.monsterField[monster]]["Lose Effect"]
         else:
             effect = monsterRollEffect.noEffect
-        if testingPhase:
+        if self.testingPhase:
             print(f"Effect: {effect}")
-        if self.playerLeaders[self.activePlayer] == "Rhythmic Archer" or (self.playerLeaders[self.activePlayer] == "Unstable Unicorn" and self.playerLeaders[self.unstableUnicornTarget[self.activePlayer]] == "Rhythmic Archer"):
+        if self.playerLeaders[player] == "Rhythmic Archer" or (self.playerLeaders[player] == "Unstable Unicorn" and self.playerLeaders[self.unstableUnicornTarget[player]] == "Rhythmic Archer"):
             if effect != monsterRollEffect.slay:
-                self.drawCard(self.activePlayer)
+                self.drawCard(player)
         
         match(effect):
             case monsterRollEffect.slay:
-                    if len(self.playerMonsters[self.activePlayer]) < 2:
-                        if self.playerLeaders[self.activePlayer] == "Raging Manticore" or (self.playerLeaders[self.activePlayer] == "Unstable Unicorn" and self.playerLeaders[self.unstableUnicornTarget[self.activePlayer]] == "Raging Manticore"):
-                            self.drawCard(self.activePlayer)
+                    if len(self.playerMonsters[player]) < 2:
+                        if self.playerLeaders[player] == "Raging Manticore" or (self.playerLeaders[player] == "Unstable Unicorn" and self.playerLeaders[self.unstableUnicornTarget[player]] == "Raging Manticore"):
+                            self.drawCard(player,2)
                         #Copy the card to the player's field and then replace it with one from the Deck
                         print(f"Monster attacked: {self.monsterField[monster]}")
-                        self.playerMonsters[self.activePlayer].append(self.monsterField[monster])
-                        print(f"Player {self.activePlayer}'s Monsters: {self.playerMonsters[self.activePlayer]}")
-                        if testingPhase:
-                            print(f"{self.monsterField[monster]} was slain by Player {self.activePlayer}")
+                        self.playerMonsters[player].append(self.monsterField[monster])
+                        print(f"Player {player}'s Monsters: {self.playerMonsters[player]}")
+                        if self.testingPhase:
+                            print(f"{self.monsterField[monster]} was slain by Player {player}")
                         self.monsterField[monster] = monsterDeck.pop()
-                        if testingPhase:
-                            print(f"Monsters: {self.monsterField}")
-                        if self.playerLeaders[self.activePlayer] == "Raging Manticore":
-                            self.drawCard(self.activePlayer,2)
-                        if testingPhase:
+                        if self.testingPhase:
                             print(f"Monsters: {self.monsterField}")
                     else:
-                        self.endGame()#"Monsters",self.activePlayer)
+                        self.endGame()#"Monsters",player)
             case monsterRollEffect.discard:
-                self.discardSpecific(self.activePlayer)
+                self.discardSpecific(player)
             case monsterRollEffect.discardTwo:
-                self.discardSpecific(self.activePlayer,count=2)
+                self.discardSpecific(player,count=2)
             case monsterRollEffect.discardHand:
-                self.discardHand(self.activePlayer)
+                self.discardHand(player)
             case monsterRollEffect.sacrifice:
                 self.sacrifice(player)
             case monsterRollEffect.sacrificeTwo:
@@ -391,7 +396,7 @@ class game():
                 #Two separate variables is more efficient than a list
                 firstDraw = self.playerHand[player][-2] 
                 secondDraw = self.playerHand[player][-1]
-                if testingPhase:
+                if self.testingPhase:
                     print(f"Drew {firstDraw} and {secondDraw}")
                 if Cards[firstDraw]["Effect"] == cardEffect.Challenge:
                     self.revealCard(-2,player)
@@ -545,7 +550,7 @@ class game():
                 self.stealHero(player,self.choosePlayer())
                 self.activateHeroAbility(player,len(self.playerHeroes[i])-1)
             case cardEffect.BigBuckley:
-                self.attack(True)
+                self.attack(True,player)
             case cardEffect.BuckOmens:
                 target = int(input())
                 for i in range(0,len(self.playerHand[target])):
@@ -624,7 +629,7 @@ class game():
                 self.AP = 0
             case cardEffect.UnbridledFury:
                 heroDestroyed = self.destroy(chooseHero(),self.choosePlayer(),player)
-                if Cards[heroDestroyed]["Class"] == heroClass.Berserker:
+                if not heroDestroyed == "" and Cards[heroDestroyed]["Class"] == heroClass.Berserker:
                     self.AP += 1
             case cardEffect.BarkHexer:
                 self.allPlayersDiscard(True)
@@ -714,9 +719,7 @@ class game():
             case cardEffect.Hamlet:
                 for i in range(1,self.playerCount+1):
                     for j in range(0,len(self.playerHeroes[i])):
-                        if self.playerHeroes[i][j] == "Hamlet" and i == player:
-                            continue
-                        if Cards[self.playerHeroes[i][j]]["Class"] == heroClass.Bard:
+                        if not (self.playerHeroes[i][j] == "Hamlet" and i == player) and Cards[self.playerHeroes[i][j]]["Class"] == heroClass.Bard:
                             self.playerHand[i].append(self.playerHeroes[i][j])
             case cardEffect.Hoodwink:
                 target = self.choosePlayer()
@@ -770,8 +773,8 @@ class game():
                 self.playCards(self.activePlayer,2,type=Cards[hero]["Search Target"])
 
     def activateHeroAbility(self, player: int, index: int, summoned: bool = False) -> None:
-        if self.heroAbilityUsed[index] and not self.heroItems[player][index] == "Bottomless Bag" and not self.activatedBanner:
-            if testingPhase:
+        if self.heroAbilityUsed[player][index] and not self.heroItems[player][index] == "Bottomless Bag":
+            if self.testingPhase:
                 print("Ability already activated this turn")
             return
         if self.heroItems[player][index] == "Sealing Key":
@@ -786,20 +789,19 @@ class game():
         diceRoll = self.rollDice(player,index) #includes item buffs
         #card = self.playerHeroes[self.activePlayer][index]
         #print(f"Required: {Cards[card]["Effect Roll"]}")
-        if not "Panguardian" in self.playerEffects[player]:
+        if not "Fierce Panguardian" in self.playerEffects[player]:
             diceRoll += self.modifier()
         if self.heroItems[player][index] == "Goblet of Caffeination" and diceRoll < Cards[self.playerHeroes[player][index]]["Effect Roll"]: 
             if askPlayer():
-                if self.heroItems[player][index] == "None": self.heroItems[player].pop(index)
-                else: self.discardPile.append(self.heroItems[player].pop(index))
+                self.discardPile.append(self.heroItems[player][index])
                 self.heroItems[player][index] = "None"
                 diceRoll = self.rollDice(player,index)
-                if not "Panguardian" in self.playerEffects[player]:
+                if not "Fierce Panguardian" in self.playerEffects[player]:
                     diceRoll += self.modifier()
         print(self.playerHeroes[player][index])
         if diceRoll >= Cards[self.playerHeroes[player][index]]["Effect Roll"]:
             if not self.activatedBanner:
-                self.heroAbilityUsed[index] = True
+                self.heroAbilityUsed[player][index] = True
             #Leaders
             if self.playerLeaders[player] == "Veiled Raider" and diceRoll >= 12:
                 self.stealHero(player,self.choosePlayer())
@@ -828,6 +830,7 @@ class game():
         #TODO Here to Sleigh: Freshly Sharpened Skates / Milk and Cookies
 
     def playMagic(self, index, target: int) -> None: #Play a magic card from your hand. Target is who it's used on
+        self.AP -= 1 #No need to check AP, because if it is 0, it will go to the next player
         self.discardPile.append(self.playerHand[target].pop(index))
         match(Cards[self.playerHand[target][index]]["Effect"]):
             case cardEffect.CallToTheFallen:
@@ -890,15 +893,16 @@ class game():
             self.drawCard(player = target)
         if "Voltclaw Lion" in self.playerMonsters[target]:
             self.drawCard(player = target)
-        return
 
     def playItem(self, index, item, target: int) -> None:
+        self.AP -= 1 #No need to check AP, because if it is 0, it will go to the next player
+        #TODO make it so that when Saffyre Phoenix plays a hero that instantly plays an item, it uses that player instead of active
         if self.heroItems[target][index] != "None":
-            if testingPhase:
+            if self.testingPhase:
                 print("An Item is already equipped")
             return
         if not "Warworn Owlbear" in self.playerMonsters[target]:
-            if self.challenge(): 
+            if self.challenge(): #If you lose the challenge, your item gets popped
                 self.discardPile.append(self.playerHand[self.activePlayer].pop(index))
                 return
         self.heroItems[target][index] = item
@@ -964,7 +968,7 @@ class game():
             self.AP -= 1
             print(self.AP)
         if self.challenge(): return
-        self.heroAbilityUsed.append(False)
+        self.heroAbilityUsed[player].append(False)
         print(self.playerHand[player][index])
         if self.gamemode == 1 or (self.gamemode == 2 and len(self.playerHeroes[player]) < 5):
             self.playerHeroes[player].append(self.playerHand[player].pop(index))
@@ -972,12 +976,12 @@ class game():
             tribute = int(input())
             self.playerHeroes[player][tribute] = self.playerHand[index]
             self.playerHand[player].pop(index)
-            while len(self.heroAbilityUsed) > 5:
-                self.heroAbilityUsed.pop(5)
+            while len(self.heroAbilityUsed[player]) > 5:
+                self.heroAbilityUsed[player].pop(5)
         
         if len(self.heroItems[player]) < len(self.playerHeroes[player]): #Expands self.heroItems list to match the self.playerHeroes length
             self.heroItems[player].append("None")
-        if testingPhase: print(f"Items: {self.heroItems[player]}")
+        if self.testingPhase: print(f"Items: {self.heroItems[player]}")
         self.activateHeroAbility(player,len(self.playerHeroes[player])-1,True)
 
     def challenge(self) -> bool: #Returns true if the challenger fails, false if the challenger wins
@@ -1080,7 +1084,7 @@ class game():
                 self.discardPile.append(self.playerHeroes[target].pop(i))
                 if self.heroItems[target][index] == "None": self.heroItems[target].pop(index)
                 else: self.discardPile.append(self.heroItems[target].pop(index))
-        if WarriorsAndDruids:
+        if self.WarriorsAndDruids:
             for i in range(1,self.playerCount+1):
                 if "Feral Dragon" in self.playerMonsters[i]:
                     self.drawCard(player=i)
@@ -1102,32 +1106,33 @@ class game():
     def destroy(self, index, target, player, shurikitty: bool = False) -> str: 
         #index: index of hero in party, target: player you are destroying monster from, player: the player activating the destruction effect
         #Always pops item, but only pops item if it has Decoy Doll
-        heroDestroyed = "None"
+        heroDestroyed = ""
 
         #Protects from destruction
         if "Terratuga" in self.playerMonsters[target]: return heroDestroyed
 
         #Steals instead of destroying
         if "Corrupted Sabretooth" in self.playerMonsters[player]: 
-            self.playerHeroes.append(self.playerHeroes[target].pop(index))
-            self.heroItems.append(self.heroItems[target].pop(index))
+            self.playerHeroes[player].append(self.playerHeroes[target].pop(index))
+            self.heroItems[player].append(self.heroItems[target].pop(index))
             return self.playerHeroes[player][-1]
         
         #Protects the hero
-        if self.heroItems[target][index] != "Decoy Doll": 
-            if "Maegisty" in self.playerEffects[target]:
-                self.playerHand[target].append(self.playerHeroes[target].pop(index))
-            else:
-                heroDestroyed = self.playerHeroes[target][index]
-                self.discardPile.append(self.playerHeroes[target].pop(index))
-            self.heroAbilityUsed.pop(index)
+        #Return to hand
+        if "Maegisty" in self.playerEffects[target] and askPlayer(maegisty):
+            self.playerHand[target].append(self.playerHeroes[target].pop(index))
+            
+            self.discardPile.append(self.heroItems[target].pop(index))
+            self.heroAbilityUsed[player].pop(index)
+        #Destroy Decoy Doll instead
+        elif self.heroItems[target][index] != "Decoy Doll" and askPlayer(decoyDoll):
+                self.discardPile.append(self.heroItems[target])
+                self.heroItems[target][index] = "None"
+        #It gets destroyed regularly
         else:
-            if self.heroItems[target][index] == "None": self.heroItems[target].pop(index)
-            else: self.discardPile.append(self.heroItems[target].pop(index))
-
-        #Draw a card when you destroy
-        if self.playerLeaders[player] == "Brutal Bow":
-            self.drawCard(player)
+            self.discardPile.append(self.playerHeroes[target].pop(index))
+            if self.heroItems[player][index] == "None": self.heroItems[target].pop(index)
+            else: self.discardPile.append(self.heroItems[player].pop(index))
 
         #Check for Soul Tether to pop as well
         for i in range(0,len(self.playerHeroes[target])):
@@ -1142,6 +1147,9 @@ class game():
                 else:
                     self.playerHand[target].append(self.heroItems[target].pop(i))
 
+        #Draw a card when you destroy
+        if self.playerLeaders[player] == "Brutal Bow":
+            self.drawCard(player)
         #Draw if you have them in your party            
         if "Dracos" in self.playerMonsters[target]:
             self.drawCard(target)
@@ -1159,7 +1167,7 @@ class game():
                     validTargets.append(i)
         self.playerHand[player].append(self.discardPile.pop(validTargets[int(input())]))
     
-    def sacrifice(self, target: int,heroClass=heroClass.NoClass, count: int = 1, forcedIndex: int = 0) -> None:
+    def sacrifice(self, target: int,heroClass=heroClass.NoClass, count: int = 1, forcedIndex: int = -1) -> None:
         hasHero = False #in hand
         #Discard 2 instead
         if "Dragon Wasp" in self.playerMonsters[target]:
@@ -1168,7 +1176,7 @@ class game():
                 return
 
         #When you are forced to sacrifice a specific hero. Does not check count
-        if forcedIndex != 0:
+        if forcedIndex != -1:
             self.discardPile.append(self.playerHeroes[target].pop(forcedIndex))
         #When you aren't forced to sacrifice a specific hero. Checks for count
         else:
@@ -1180,8 +1188,7 @@ class game():
                 #Sends the equip card to the GY always
                 if self.heroItems[target][index] == "None": self.heroItems[target].pop(index)
                 else: self.discardPile.append(self.heroItems[target].pop(index))
-                #TODO heroAbilityUsed should be per name per player.
-                if target == self.activePlayer: self.heroAbilityUsed.pop(index)
+                if target == self.activePlayer: self.heroAbilityUsed[self.activePlayer].pop(index)
 
             for i in range(0,len(self.playerHeroes[target])):
                 if self.heroItems[target][i] == "Soul Tether":
@@ -1193,15 +1200,17 @@ class game():
                     if self.heroItems[target][index] == "None": self.heroItems[target].pop(i)
                     else: self.discardPile.append(self.heroItems[target].pop(i))
 
-            if WarriorsAndDruids: #Redundency check for optimization
+            if self.WarriorsAndDruids: #Redundency check for optimization
                 for i in range(1,self.playerCount+1):
                     if "Feral Dragon" in self.playerMonsters[i]:
                         self.drawCard(player=i)
                         continue
+
+        #Post Sacrifice Checks
         if "Doombringer" in self.playerMonsters[target]:
             for i in range(0,count):
                 self.searchDiscard(target)
-        if MonsterExpansion: #Redundency check for optimization
+        if self.MonsterExpansion: #Redundency check for optimization
             if "Wandering Behemoth" in self.playerMonsters[target]:
                 self.drawCard(target,count)
             if "Saffyre Phoenix" in self.playerHand[target]:
@@ -1218,23 +1227,23 @@ class game():
                         else: #Lets you not be asked a million times if you don't want to play a hero
                             break
 
-    def stealHero(self, playerDestination: int, playerTarget: int) -> None:
+    def stealHero(self, playerDestination: int, target: int) -> None:
         if self.playerCount == 2 and "Calming Voice" in self.playerEffects[not(self.activePlayer)+1]:
             print("Cannot steal a hero from this player by Calming Voice's effect")
             return
-        if playerTarget == self.activePlayer:
-            playerTarget = self.choosePlayer()
-            if "Calming Voice" in self.playerEffects[playerTarget]:
-                self.stealHero(playerDestination,playerTarget)
+        if target == self.activePlayer:
+            target = self.choosePlayer()
+            if "Calming Voice" in self.playerEffects[target]:
+                self.stealHero(playerDestination,target)
         index = int(input())
-        self.playerHeroes[playerDestination].append(self.playerHeroes[playerTarget].pop(index))
-        self.heroItems[playerDestination].append(self.heroItems[playerTarget].pop(index))
-        self.heroAbilityUsed.pop(index)
-        if WarriorsAndDruids:
-            for i in range(0,len(self.playerHeroes[playerTarget])):
-                if self.heroItems[playerTarget][i] == "Cursed Glove":
-                    self.playerHeroes[playerDestination].append(self.playerHeroes[playerTarget].pop(i))
-                    self.heroItems[playerDestination].append(self.heroItems[playerTarget].pop(i))
+        self.playerHeroes[playerDestination].append(self.playerHeroes[target].pop(index))
+        self.heroItems[playerDestination].append(self.heroItems[target].pop(index))
+        self.heroAbilityUsed[target].pop(index)
+        if self.WarriorsAndDruids:
+            for i in range(0,len(self.playerHeroes[target])):
+                if self.heroItems[target][i] == "Cursed Glove":
+                    self.playerHeroes[playerDestination].append(self.playerHeroes[target].pop(i))
+                    self.heroItems[playerDestination].append(self.heroItems[target].pop(i))
 
     def tradeHands(self, targetOne: int, targetTwo: int) -> None:
         self.playerHand[targetOne], self.playerHand[targetTwo] = self.playerHand[targetTwo], self.playerHand[targetOne]
@@ -1242,7 +1251,7 @@ class game():
     def playModifier(self, player, playerCount) -> int:
         boost = 0
         if not self.hasModifier():
-            if testingPhase: print("You don't have a modifier")
+            if self.testingPhase: print("You don't have a modifier")
             return 0
         index = int(input("Which Card: "))
         
@@ -1276,7 +1285,7 @@ class game():
         else:
             shuffle(self.playerHand[target])
         pulledCard: str = self.playerHand[target].pop(index)
-        if testingPhase:
+        if self.testingPhase:
             print(f"Pulled Card: {pulledCard}")
         self.playerHand[destination].append(pulledCard)
         return (Cards[pulledCard]["Card Type"] == reqType) #return if it matched the type you were looking for
@@ -1339,11 +1348,11 @@ class game():
                     diceRoll += 1
             
         for i in range(1,self.playerCount+1):
-            if self.playerLeaders[i] == "Noble Shaman" and not nobleShamanUsed:
+            if self.playerLeaders[i] == "Noble Shaman" and not self.nobleShamanUsed:
                 if askPlayer():
                     diceRoll -= 1
-                    nobleShamanUsed = True
-        if testingPhase: print(f"Rolled: {diceRoll}")
+                    self.nobleShamanUsed = True
+        if self.testingPhase: print(f"Rolled: {diceRoll}")
         return diceRoll
 
     def allPlayersDiscard(self, hitSelf: bool = True, type=cardType.Any) -> None:
@@ -1368,7 +1377,7 @@ class game():
                 self.shuffleGYintoDeck()
             self.playerHand[player].append(mainDeck.pop())
         discardIndex = []
-        if testingPhase:
+        if self.testingPhase:
             print(f"Negative count: {-count}")
         for i in range(-1,-count-1,-1):
             print(f"Index: {i}")
@@ -1388,11 +1397,9 @@ class game():
                 if askPlayer():
                     index = int(input())
                     self.playItem(index,self.playerHand[player][i],player)
-        if testingPhase:
+        if self.testingPhase:
             print(f"newCount: {newCount}")
             print(self.playerHand[player])
-        if shuffle:
-            self.shuffleGYintoDeck()
         if discardIndex:
             for i in range(0,len(discardIndex)):
                 self.discardPile.append(self.playerHand[player].pop(discardIndex[i]))
@@ -1402,24 +1409,22 @@ class game():
     def checkAtkRequirements(self,monster) -> bool:
         heroCount, classSet = self.getPartyCounts(self.activePlayer)
         if heroCount < Monsters[monster]["Hero Req"]:
-            if testingPhase:
-                heroReq = Monsters[monster]["Hero Req"]
-                print(f"Not enough Heroes: {heroCount} out of {heroReq}")
+            if self.testingPhase:
+                print(f"Not enough Heroes: {heroCount} / {Monsters[monster]["Hero Req"]}")
             return False
         if (Monsters[monster]["Class Req"] != heroClass.NoClass) and not (Monsters[monster]["Class Req"] in classSet):
-            if testingPhase:
-                classReq = Monsters[monster]["Class Req"]
-                print(f"No Hero of class {classReq}")
+            if self.testingPhase:
+                print(f"No Hero of class {Monsters[monster]["Class Req"]}")
             return False
         return True
 
     def getPartyCounts(self, target: int) -> tuple[int,set]: #Returns an int value and a list of enum'd ints
-        if testingPhase:
+        if self.testingPhase:
             print("Getting class counts")
         heroCount = len(self.playerHeroes[target])
         classSet: set = set() #It's a set for no duplicates
         for card in range(0, heroCount):
-            if testingPhase:
+            if self.testingPhase:
                 print(f"Item: {self.heroItems[target][card]}")
             mask = self.heroItems[target][card]
             if Cards[mask]["Effect"] == cardEffect.Mask:
@@ -1430,8 +1435,8 @@ class game():
             else:
                 classSet.add(Cards[self.playerHeroes[target][card]]["Class"])
         classSet.add(self.leaderCurrentType[target])
-        classSet.remove(heroClass.NoClass) #Removes noClass from the set because I think there is a card that removes class
-        if testingPhase:
+        classSet.discard(heroClass.NoClass) #Removes noClass from the set because I think there is a card that removes class(?), mainly a safety
+        if self.testingPhase:
             print(f"Hero Count: {heroCount}")
             print(f"Classes in Party: {classSet}")
         if len(classSet) >= self.heroWinCount:
@@ -1475,22 +1480,22 @@ class game():
         #Sets how many classes you need to win based on the expansions in use
         self.heroWinCount = 5
         #Adds the cards from each expansion to the main deck and monster deck
-        if WarriorsAndDruids:
+        if self.WarriorsAndDruids:
             monsterDeck.extend(wadMonsterDeck)
             mainDeck.extend(wadDeck)
             self.heroWinCount = 7
-        if BerserkersAndNecromancers:
+        if self.BerserkersAndNecromancers:
             monsterDeck.extend(banMonsterDeck)
             mainDeck.extend(banDeck)
             self.heroWinCount = 7
-        if DragonSorcerers:
+        if self.DragonSorcerers:
             monsterDeck.extend(dsMonsterDeck)
             mainDeck.extend(dsDeck)
-        if MonsterExpansion:
+        if self.MonsterExpansion:
             monsterDeck.extend(moeDeck)
-        if HereToSleigh:
+        if self.HereToSleigh:
             mainDeck.extend(htsDeck)
-        if BannerQuest:
+        if self.BannerQuest:
             monsterDeck.extend(baqMonsterDeck)
             mainDeck.extend(baqDeck)
 
@@ -1500,21 +1505,28 @@ class game():
                 if rankedMonsterBanlist[i] in monsterDeck:
                     monsterDeck.remove(rankedMonsterBanlist[i])
 
-    def selectFromHand(self, target,type=cardType.Any, canCancel: bool = False) -> int:
-        cancelled = False #If the player wants to cancel
-        index = int(input())-1
+    def selectFromHand(self, target, type=cardType.Any, canCancel: bool = False) -> int:
+        #Stops the player from being able to discard if they cannot discard the specific type of card they need to activate the effect
+        if not type == cardType.Any:
+            for i in range(0,len(self.playerHand[target])):
+                if Cards[self.playerHand[target][i]]["Card Type"] == type:
+                    break
+                return -1
+        index, cancelled = chooseHand(canCancel)
+        if index == -1:
+            cancelled = True
         if type != Cards[self.playerHand[target][index]]["Card Type"] and not type == cardType.Any:
-            self.selectFromHand(target,type)
+            self.selectFromHand(target,type,canCancel)
         elif cancelled and canCancel:
             return -1
         return index
 
     def chooseLeader(self, playerCount) -> None: #Pick your leader at the start of the game. Only used in casual
-        if testingPhase:
+        if self.testingPhase:
             print("Leader Section:\n")
         for i in range(1, playerCount+1):
             self.leaderCurrentType[i] = Leaders[(self.playerLeaders[i])]["Class"]
-            if testingPhase:
+            if self.testingPhase:
                 print(f"Player {i}: {self.playerLeaders[i]}, Class: {self.leaderCurrentType[i]}")
 
     #For the KSE/IE leaders, asks player if they want to switch types, then switches if they say yes
@@ -1643,6 +1655,12 @@ class game():
         print(self.playerHand[player][index])
         return
     
+    def manualControl(self, playerCount: int) -> None:
+        for i in range(0,playerCount):
+            if not askPlayer("Enter manual control mode?"):
+                return
+        self.manualControlMode = True
+        return
 #Stores the x and y values of a button, as when a button is hidden it loses said values
 class position:
     x = 0

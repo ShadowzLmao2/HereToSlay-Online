@@ -1,20 +1,9 @@
 import sys
 sys.dont_write_bytecode = True
 from enum import Enum
-testingPhase = True
-WarriorsAndDruids  = False
-BerserkersAndNecromancers = False
-DragonSorcerers = False
-BannerQuest = False
-HereToSleigh = False
-MonsterExpansion = False
-KSEandLimited = False
-maxHeroes = 5 + WarriorsAndDruids + BerserkersAndNecromancers
 autoUnicornIn1v1 = True
 ExtraEnemyMonsterSlot = False #TODO
-if MonsterExpansion == True:
-    ExtraEnemyMonsterSlot = True
-askAllToModifyOrChallenge = True
+askAllToModifyOrChallenge = True #If it should ask everyone even if they don't have a challenge/modifier
 framerate = 120
 #Ranked
 maxRankedCards = 60
