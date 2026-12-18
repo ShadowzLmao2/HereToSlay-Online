@@ -64,7 +64,8 @@ Todo:
 - Fix images (higher res) for all of Here to Sleigh
 - Banner Quest hero abilities (why, just why, does it have to be like that)
 - Create tests required to pass before PRing
-- Not much point implementing Sleigh and BQ gamemode
+- Not much point implementing Sleigh gamemode, but it is on the list
+- Implement BQ rules and BQ cards
 
 Notes:
 - "Tokens" are used to tell what class a hero/leader is currently on a hero/leader that can change their class.

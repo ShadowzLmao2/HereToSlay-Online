@@ -21,7 +21,9 @@ Player Turn Phase  - Player # is printed and their turn is started. Currently, t
 '''
 #What you want to test (comment out all other test functions):
 #print("_________________________________________________________________________________________________________________________________________________________________________________________________________________________________")
-playerCount = 4
-for i in range(1,playerCount+1):
-    print(i)
+
+sampleList = [1,2,3,4]
+sampleList.append(5)
+print(sampleList)
+print(sampleList.pop(-2))
 #testWin() #Run testWin and dont give an input to just test the game
