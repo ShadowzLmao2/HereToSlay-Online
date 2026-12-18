@@ -235,7 +235,7 @@ class cardEffect(Enum):
     StealHero          = 136
     PullAndPlay        = 137
     Play2              = 138
-    OneModifier        = 139
+    OneModifier        = 139 #One Modifier is for the modifiers that are only + or - and not both. Forces you into its only modifier
 
     GiftBearer         = 140
     SantaClaws         = 141
