@@ -11,21 +11,8 @@ def confirmationBox(message) -> bool:
     #create a yes or no box with the message given (taken from strings.py)
     return True #temporarily true, needs user input
 
-def flipCoin(count: int = 1, stopOnTails: bool = False): #No declaration because it returns a bool when only flipped once
-    headCount = 0
-    if not stopOnTails and count == 1:
-        return bool(getrandbits(1))
-    elif count < 1:
-        for i in range(count):
-            headCount += getrandbits(1)
-        return headCount
-    elif stopOnTails:
-        while tails == False:
-            coinFlip = getrandbits(1)
-            if coinFlip == 0: 
-                tails = True
-            headCount += coinFlip
-        return headCount
+def flipCoin() -> bool: #No declaration because it returns a bool when only flipped once
+    return bool(getrandbits(1))
 
 def chooseHand(canCancel: bool = True) -> tuple[int,bool]: #This function handles the input on the UI side
     #-1 is for cancelling, -2 is for undeclared
