@@ -16,13 +16,12 @@ from random import randint, shuffle
 #from enum import Enum
 
 class game():
-    def __init__(self, playerCount: int, ranked: bool = False, gamemode: int = 1, running: bool = True):
+    def __init__(self, playerCount: int, ranked: bool = False, gamemode: int = 1):
         self.playerCount = playerCount
         self.turnCount = 0
-        self.gamemode = gamemode #1 is FFA, 2 is 2v2, ranked is a boolean
+        self.gamemode = gamemode #1 is FFA, 2 is 2v2, ranked is separate since there is ranked 1v1 and 2v2
         self.activePlayer = 1
         self.ranked = ranked
-        self.running = running
         self.heroAbilityUsed: list[list[bool]] = [[False],[False],[False],[False],[False],[False],[False]]
         self.leaderAbilityUsed = False
         self.gameEnded = False
@@ -32,9 +31,9 @@ class game():
         self.p2Discard = [] #Used for Ranked
         self.playerLeaders = {1 : "None", 2 : "None", 3 : "None", 4 : "None", 5 : "None", 6 : "None"}
         self.unstableUnicornTarget = {1 : 1, 2 : 2, 3 : 3, 4 : 4, 5 : 5, 6 : 6}
-        self.playerMonsters = [[],[],[],[],[],[],[]]
-        self.playerHeroes   = [[],[],[],[],[],[],[]]
-        self.heroItems      = [[],[],[],[],[],[],[]]
+        self.playerMonsters = [[],[],[],[],[],[],[]] #These all have 7 items, since activeplayer starts at 1,
+        self.playerHeroes   = [[],[],[],[],[],[],[]] #and I'm not manually typing -1 into every []
+        self.heroItems      = [[],[],[],[],[],[],[]] #I should just change activePlayer, but I'm not doing that.
         self.maskClass      = [[],[],[],[],[],[],[]]
         self.playerBanners  = [[],[],[],[],[],[],[]]
         self.playerEffects  = [[],[],[],[],[],[],[]]
@@ -96,7 +95,7 @@ class game():
         self.runGame()
 
     def runGame(self): #Keeps the game going
-        while self.running:
+        while not self.gameEnded:
             self.main()
 
     #Is the main game loop. When the game ends, it returns to startGame which then ends
@@ -170,11 +169,10 @@ class game():
         #     winType = winByTest
         # print(f"Player {winningPlayer} won by {winType}.")
         self.gameEnded = True
-        self.running = False
 
     def chooseAction(self) -> None:
         print(f"Active Player: {self.activePlayer}")
-        while self.AP > 0 and self.running:
+        while self.AP > 0 and not self.gameEnded:
             print(self.playerHand[self.activePlayer])
             action: str = input("Do:")
             match(action):
