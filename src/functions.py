@@ -17,6 +17,7 @@ def flipCoin() -> bool: #No declaration because it returns a bool when only flip
 def chooseHand(canCancel: bool = True) -> tuple[int,bool]: #This function handles the input on the UI side
     #-1 is for cancelling, -2 is for undeclared
     index = -2
+    cancelled = False
     while (index == -1 and not canCancel) or index == -2:
         index = int(input("Choose a card from hand: "))
     if not canCancel: cancelled = False
@@ -28,36 +29,34 @@ def chooseHero() -> int:
     return index
 
 def chooseMonster() -> int:
-    while index < 0 or index > 3:
+    index = 0
+    while index < 1 or index > 3:
         index = int(input("Choose a monster: "))
     return index
 
+def chooseGY() -> int:
+    index = 0
+    while index < 1 or index > 3:
+        index = int(input("Choose a card from the discard pile: "))
+    return index
+
+
 def chooseClass():
+    cardClass = 0
     while cardClass < 1 or cardClass > 11:
         cardClass = int(input("Choose a class: "))
         match(cardClass):
-            case 1:
-                return heroClass.Thief
-            case 2:
-                return heroClass.Guardian
-            case 3:
-                return heroClass.Ranger
-            case 4:
-                return heroClass.Fighter
-            case 5:
-                return heroClass.Bard
-            case 6:
-                return heroClass.Wizard
-            case 7:
-                return heroClass.Berserker
-            case 8:
-                return heroClass.Necromancer
-            case 9:
-                return heroClass.Warrior
-            case 10:
-                return heroClass.Druid
-            case 11:
-                return heroClass.Sorcerer
+            case 0: return heroClass.Fighter
+            case 1: return heroClass.Ranger
+            case 2: return heroClass.Thief
+            case 3: return heroClass.Guardian
+            case 4: return heroClass.Ranger
+            case 5: return heroClass.Wizard
+            case 6: return heroClass.Warrior
+            case 7: return heroClass.Druid
+            case 8: return heroClass.Berserker
+            case 9: return heroClass.Necromancer
+            case 10: return heroClass.Sorcerer
 
 def askPlayer(output: str = "") -> bool: #A yes or no prompt
     if bool(input(output)): return True
