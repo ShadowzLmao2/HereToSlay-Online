@@ -1,4 +1,4 @@
-from draw import *
+import draw
 import config
 
 def menu():

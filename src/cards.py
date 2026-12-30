@@ -998,6 +998,7 @@ Cards = {
         "Image" : 'src/card_images/BaseGame/Cards/+4-0BaseModifier.png',
         "Effect" : cardEffect.OneModifier,
         "Positive Effect" : 4,
+        "Negative Effect" : 0,
         "Quantity" : 4,
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice. +4 to that roll."
@@ -1033,6 +1034,7 @@ Cards = {
         "Image" : 'src/card_images/BaseGame/Cards/+0-4BaseModifier.png',
         "Effect" : cardEffect.OneModifier,
         "Negative Effect" : 4,
+        "Positive Effect" : 0,
         "Quantity" : 4,
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice. -4 to that roll."
@@ -1058,6 +1060,7 @@ Cards = {
         "Image" : 'src/card_images/WarriorsAndDruids/Cards/+4WaDModifier.png',
         "Effect" : cardEffect.DrawIfAboveModifier,
         "Positive Effect" : 4,
+        "Negative Effect" : 0,
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice. +4 to that roll. If the roll is modified above 12, DRAW a card."
     },
@@ -1065,6 +1068,7 @@ Cards = {
         "Image" : 'src/card_images/WarriorsAndDruids/Cards/-4WaDModifier.png',
         "Effect" : cardEffect.SearchDiscBelowMod,
         "Negative Effect" : 4,
+        "Postive Effect" : 0,
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice. -4 that roll. If the roll is modified below 2, choose a card from the discard pile and add it to your hand."
     },
@@ -1081,6 +1085,7 @@ Cards = {
         "Image" : 'src/card_images/BerserkersAndNecromancers/Cards/+7BaNModifier.png',
         "Effect" : cardEffect.DiscardHandModifier,
         "Positive Effect" : 7,
+        "Negative Effect" : 0,
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice. DISCARD your hand. +7 to that roll. "
     },
@@ -1089,6 +1094,7 @@ Cards = {
         "Image" : 'src/card_images/DragonSorcerers/Cards/+6DSModifier.png',
         "Effect" : cardEffect.Discard1Modifier,
         "Positive Effect" : 6,
+        "Negative Effect" : 0,
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice and DISCARD a card. +6 to that roll."
     },
@@ -1096,6 +1102,7 @@ Cards = {
         "Image" : 'src/card_images/DragonSorcerers/Cards/-6DSModifier.png',
         "Effect" : cardEffect.Discard1Modifier,
         "Negative Effect" : 6,
+        "Positive Effect" : 0,
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice and DISCARD a card. -6 to that roll"
     },
@@ -1134,7 +1141,7 @@ Cards = {
     },
 #Banner Quest Modifiers
     "Bard Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/bardModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/bardModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1144,7 +1151,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Bard in your Party, +3 or -3 to that roll instead."
     },
     "Berserker Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/berserkerModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/berserkerModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1154,7 +1161,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Berserker in your Party, +3 or -3 to that roll instead."
     },
     "Druid Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/druidModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/druidModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1164,7 +1171,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Druid in your Party, +3 or -3 to that roll instead."
     },
     "Fighter Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/fighterModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/fighterModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1174,7 +1181,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Fighter in your Party, +3 or -3 to that roll instead."
     },
     "Guardian Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/guardianModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/guardianModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1184,7 +1191,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Guardian in your Party, +3 or -3 to that roll instead."
     },
     "Necromancer Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/necromancerModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/necromancerModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1194,7 +1201,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Necromancer in your Party, +3 or -3 to that roll instead."
     },
     "Ranger Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/rangerModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/rangerModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1204,7 +1211,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Ranger in your Party, +3 or -3 to that roll instead."
     },
     "Thief Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/thiefModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/thiefModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1214,7 +1221,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Thief in your Party, +3 or -3 to that roll instead."
     },
     "Warrior Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/warriorModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/warriorModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1224,7 +1231,7 @@ Cards = {
         "Description" : "Play this card after any player (including you) rolls the dice. +1 or -1 to that roll. If you have a Warrior in your Party, +3 or -3 to that roll instead."
     },
     "Wizard Modifier" : {
-        "Image" : 'src/card_images/KSE/Cards/wizardModifier.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/wizardModifier.png',
         "Effect" : cardEffect.Modifier,
         "Positive Effect" : 1,
         "Negative Effect" : 1,
@@ -1424,7 +1431,7 @@ Cards = {
         "Description" : "The equipped Hero card is considered a Sorcerer instead of its original class."
     },
     "Prism Mask" : {
-        "Image" : 'src/card_images/KSE/Cards/prismMask.png',
+        "Image" : 'src/card_images/BannerQuest/Cards/prismMask.png',
         "Curse" : True,
         "Effect" : cardEffect.Mask,
         "Mask Type" : heroClass.NoClass,

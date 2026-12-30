@@ -69,6 +69,7 @@ Todo:
 - Create tests required to pass before PRing
 - Not much point implementing Sleigh gamemode, but it is on the list
 - Implement BQ rules and BQ cards
+- Check if the src/ in the images is necessary (src/cards.py)
 
 Potential Optimizations:
 - LRU Cache: I don't think I call any functions repeatedly, so not much point there.
@@ -130,3 +131,4 @@ Even Bigger Ring gives up to a 55.6% chance higher than without to succeed. (fro
 
 Questions:
 Does Maegisty's effect return Items to the hand too?
+Does the +4 Warriors and Druids modifier let you draw after the modifier is played or after all modifiers are played

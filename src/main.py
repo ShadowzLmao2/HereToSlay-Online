@@ -11,27 +11,27 @@ from strings import *
 from random import randint, shuffle
 #from enum import Enum
 class game():
-    __slots__ = ('playerCount','ranked','gamemode','turnCount','activePlayer','heroAbilityUsed','leaderAbilityUsed','gameEnded',
+    __slots__ = ('playerCount','gamemode','turnCount','activePlayer','heroAbilityUsed','leaderAbilityUsed','gameEnded',
                  'discardPile','p1Discard','p2Discard','playerLeaders','unstableUnicornTarget','playerMonsters','playerHeroes',
                  'heroItems','maskClass','playerBanners','playerEffects','playerHand','monsterField','nobleShamanUsed','leaderCurrentType',
                  'muscipulaRex','canModify','activatedBanner','hunterBanner','dragalterModifier','globalModifier','AP','WarriorsAndDruids',
                  'BerserkersAndNecromancers','DragonSorcerers','BannerQuest','HereToSleigh','KSEAndLimited','MonsterExpansion',
-                 'ExtraEnemyMonsterSlot','winCountReq','manualControlMode','testingPhase')
-    def __init__(self, playerCount: int, ranked: bool = False, gamemode: int = 1, 
+                 'ExtraEnemyMonsterSlot','winCountReq','manualControlMode','testingPhase')#,'ranked')
+    def __init__(self, playerCount: int, gamemode: int = 1, 
                  WarriorsAndDruids: bool = False, BerserkersAndNecromancers: bool = False, DragonSorcerers: bool = False, MonsterExpansion: bool = False,
-                 BannerQuest: bool = False, HereToSleigh: bool = False, KSEAndLimited: bool = False,):
+                 BannerQuest: bool = False, HereToSleigh: bool = False, KSEAndLimited: bool = False):#, ranked: bool = False):
         self.playerCount = playerCount
         self.turnCount = 0
         self.gamemode = gamemode #1 is FFA, 2 is 2v2, ranked is separate since there is ranked 1v1 and 2v2
         self.activePlayer = 0
-        self.ranked = ranked
+        #self.ranked = ranked
         self.heroAbilityUsed: list[list[bool]] = [[False],[False],[False],[False],[False],[False],[False]]
         self.leaderAbilityUsed = False
         self.gameEnded = False
         #Game State Variables
         self.discardPile = []
-        self.p1Discard = [] #Used for Ranked
-        self.p2Discard = [] #Used for Ranked
+        #self.p1Discard = [] #Used for Ranked
+        #self.p2Discard = [] #Used for Ranked
         self.playerLeaders = {0 : "None", 1 : "None", 2 : "None", 3 : "None", 4 : "None", 5 : "None"}
         self.unstableUnicornTarget = {0 : 0, 1 : 1, 2 : 2, 3 : 3, 4 : 4, 5 : 5}
         self.playerMonsters = [[],[],[],[],[],[]] #These all have 7 items, since activeplayer starts at 1,
@@ -77,16 +77,17 @@ class game():
         if self.testingPhase:
             print("PreGame Phase started\n")
 
-        if self.ranked:
+        #if not self.ranked:      
+        shuffle(mainDeck)
+        if self.testingPhase:
+            print(f"Main Deck: {mainDeck}")
+        self.chooseLeader(self.playerCount)
+        #else:
             # shuffle(p1Deck)
             # shuffle(p2Deck)
             #Determines who goes first. Flips a coin for which player
-            if not flipCoin(): self.incrementPlayer()
-        else:      
-            shuffle(mainDeck)
-            if self.testingPhase:
-                print(f"Main Deck: {mainDeck}")
-            self.chooseLeader(self.playerCount)
+            #if not flipCoin(): self.incrementPlayer()
+
         #Everything regarding the monster deck. Banned cards in ranked are already removed
         if self.testingPhase:
             print("\nMonster Deck:")
@@ -334,7 +335,7 @@ class game():
             diceRoll += 1
         if "Critical Fang" in self.playerEffects[player]:
             diceRoll += 4
-        for i in range(1,self.playerCount+1): #Checks all player parties
+        for i in range(0,self.playerCount): #Checks all player parties
             if i == player: #Don't apply the negative to yourself
                 continue
             if "Chitin Scourge" in self.playerMonsters[i]:
@@ -343,6 +344,7 @@ class game():
             if bool(input()):
                 diceRoll += 1
                 self.hunterBanner = True
+        diceRoll += self.modifier(diceRoll, True)
         print(f"Rolled a: {diceRoll}")
         if diceRoll >= Monsters[self.monsterField[monster]]["Win Roll"]:
             effect = Monsters[self.monsterField[monster]]["Win Effect"]
@@ -426,7 +428,7 @@ class game():
                 #discard up to 3, pop hero for each
             case cardEffect.ToughTeddy:
                 #Every player owning a fighter discards
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if i == player:
                         continue
                     if len(self.playerHand[i]) > 0:
@@ -530,7 +532,7 @@ class game():
                 self.pullCard(player,target)
                 self.discardSpecific(target=player)
             case cardEffect.SmoothMimimeow:
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if i == player: #Skip the player that activated the effect
                         continue
                     if len(self.playerHand[i]) > 0:
@@ -555,7 +557,7 @@ class game():
                         self.playMagic(-1,player)
                         self.drawCard(player)
             case cardEffect.Spooky:
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if i == player:
                         continue
                     if self.playerHeroes[i]:
@@ -565,7 +567,7 @@ class game():
                 self.destroy(chooseHero(),self.choosePlayer(),player)
             case cardEffect.Wiggles:
                 hasHero = False
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if len(self.playerHeroes[i]) > 0:
                         hasHero = True
                         break
@@ -606,7 +608,7 @@ class game():
                 self.playerEffects[player].append("Critical Fang")
             case cardEffect.HardenedHunter:
                 count = 0
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if i == player:
                         continue
                     count += len(self.playerMonsters[i])
@@ -623,11 +625,11 @@ class game():
             case cardEffect.Annihilator:
                 self.searchDiscard(player, cardType.Challenge)
             case cardEffect.BrawlingSpirit:
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if len(self.playerHeroes[i]) > 2:
                         self.sacrifice(i)
             case cardEffect.GruesomeGladiator:
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if i == player:
                         continue
                     self.pullCard(player,i,revealHand=True)
@@ -642,7 +644,7 @@ class game():
                     self.destroy(chooseHero(),self.choosePlayer(),player)
             case cardEffect.RoaryalGuard:
                 chosenClass = chooseClass()
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     for j in range(len(self.playerHeroes[i])-1,0,-1):
                         if Cards[self.playerHeroes[i][j]]["Class"] == chosenClass:
                             self.playerHand[i].append(self.playerHeroes[i].pop(j))
@@ -677,7 +679,7 @@ class game():
                     self.searchDiscard(player)
                     self.searchDiscard(player)
             case cardEffect.GrimPupper:
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     self.sacrifice(i)
             case cardEffect.HollowHusk:
                 self.pullCard(player,self.choosePlayer(),cardType.Magic,True)
@@ -700,7 +702,7 @@ class game():
                 target = chooseHero()
                 self.playerLeaders[player],self.playerLeaders[target] = self.playerLeaders[target],self.playerLeaders[player]
             case cardEffect.Extraga:
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     for j in range(len(self.playerHeroes[i])-1,0,-1):
                         if Cards[self.playerHeroes[i][j]]["Class"] == heroClass.Sorcerer:
                             self.playerHand[i].append(self.playerHeroes[i].pop(j))
@@ -758,7 +760,7 @@ class game():
                 secondIndex = chooseHero()
                 self.heroItems[target][index],self.heroItems[secondTarget][secondIndex] = self.heroItems[secondTarget][secondIndex],self.heroItems[target][index]
             case cardEffect.PurringBandit:
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if i == player:
                         continue
                     if len(self.playerHand[i]) > len(self.playerHand[player]):
@@ -820,14 +822,14 @@ class game():
         #card = self.playerHeroes[player][index]
         #print(f"Required: {Cards[card]["Effect Roll"]}")
         if not "Fierce Panguardian" in self.playerEffects[player]:
-            diceRoll += self.modifier()
+            diceRoll += self.modifier(diceRoll)
         if self.heroItems[player][index] == "Goblet of Caffeination" and diceRoll < Cards[self.playerHeroes[player][index]]["Effect Roll"]: 
             if askPlayer():
                 self.discardPile.append(self.heroItems[player][index])
                 self.heroItems[player][index] = "None"
                 diceRoll = self.rollDice(player,index)
                 if not "Fierce Panguardian" in self.playerEffects[player]:
-                    diceRoll += self.modifier()
+                    diceRoll += self.modifier(diceRoll)
         print(self.playerHeroes[player][index])
         if diceRoll >= Cards[self.playerHeroes[player][index]]["Effect Roll"]:
             if not self.activatedBanner:
@@ -1009,7 +1011,7 @@ class game():
 
         #Quickly find who hs a challenge - TODO refactor this into one loop
         hasChallenge: list = []
-        for i in range(1,self.playerCount+1):
+        for i in range(0,self.playerCount):
             if i != self.activePlayer and self.hasCardEffect(cardEffect.Challenge,i):
                 hasChallenge.append(i)
 
@@ -1036,8 +1038,8 @@ class game():
         challengeRoll += "Titan Wyvern" in self.playerMonsters[player]
 
         #Takes modifiers for both rolls because some modifiers have a stronger negative/positive so you would rather use it on the other roll
-        mainRoll += self.modifier()
-        challengeRoll += self.modifier() 
+        mainRoll += self.modifier(mainRoll)
+        challengeRoll += self.modifier(challengeRoll) 
 
         # Ideally, both rolls are displayed and every player is asked once if they want to use a modifier, then they choose which one to modify
         if "Possessed Plush" in self.playerMonsters[player]:
@@ -1046,31 +1048,31 @@ class game():
             return True
         return False
 
-    def modifier(self) -> int:
+    def modifier(self, currentRoll: int, isAttacking: bool = False) -> int: #Current Roll is used for the +/- 4 Warriors and Druids modifier
         count: int = 0
         netModifier = 0
 
         if not askAllToModifyOrChallenge:
             listPlayers: list[int] = self.hasModifier()
-            for i in range(1,len(listPlayers)):
+            for i in range(0,len(listPlayers)):
                 if askPlayer(useModifier):
-                    netModifier += self.playModifier(listPlayers[i], self.playerCount)
+                    netModifier += self.playModifier(listPlayers[i], currentRoll, isAttacking)
                     count += 1
                     if i != self.activePlayer and "Abyss Queen" in self.playerMonsters[self.activePlayer]:
                         netModifier += 1
         else:
-            for i in range(1,self.playerCount+1):
+            for i in range(0,self.playerCount):
                 if askPlayer(output=useModifier):
-                    netModifier += self.playModifier(i, self.playerCount)
+                    netModifier += self.playModifier(i, currentRoll, isAttacking)
                     count += 1
                     if i != self.activePlayer and "Abyss Queen" in self.playerMonsters[self.activePlayer]:
                         netModifier += 1
 
         if netModifier != 0:
-            for i in range(1,self.playerCount+1):
+            for i in range(0,self.playerCount):
                 if "Crowned Serpent" in self.playerMonsters[i]:
                     self.drawCard(player = i)
-        for i in range(1,self.playerCount+1):
+        for i in range(0,self.playerCount):
             if "Crowned Serpent" in self.playerMonsters[i]:
                 self.drawCard(i,count)
         #TODO add Dragalter's effects
@@ -1081,7 +1083,7 @@ class game():
         #         netModifier -= dragalterModifier[0]
         return netModifier
 
-    def sacrificeSpecific(self,target: int,index: int = -1):
+    def sacrificeSpecific(self, target: int, index: int = -1):
         hasHero = False #in hand
         if "Dragon Wasp" in self.playerMonsters[target]:
             if askPlayer():
@@ -1107,7 +1109,7 @@ class game():
                 if self.heroItems[target][index] == "None": self.heroItems[target].pop(index)
                 else: self.discardPile.append(self.heroItems[target].pop(index))
         if self.WarriorsAndDruids:
-            for i in range(1,self.playerCount+1):
+            for i in range(0,self.playerCount):
                 if "Feral Dragon" in self.playerMonsters[i]:
                     self.drawCard(player=i)
                     continue
@@ -1233,7 +1235,7 @@ class game():
                     else: self.discardPile.append(self.heroItems[target].pop(i))
 
             if self.WarriorsAndDruids: #Redundency check for optimization
-                for i in range(1,self.playerCount+1):
+                for i in range(0,self.playerCount):
                     if "Feral Dragon" in self.playerMonsters[i]:
                         self.drawCard(player=i)
                         continue
@@ -1266,14 +1268,13 @@ class game():
             return False
 
         stealableHero = False
-        for i in range(1,self.playerCount+1):
+        for i in range(0,self.playerCount):
             if "Calming Voice" in self.playerEffects[i] or i == player:
                 continue
             if len(self.playerHeroes[i]) > 0:
                 stealableHero = True
                 break
         return stealableHero
-
 
     def stealHero(self, player: int, target: int = 0) -> None:
         if not self.canSteal(player,target): return
@@ -1296,29 +1297,74 @@ class game():
     def tradeHands(self, targetOne: int, targetTwo: int) -> None:
         self.playerHand[targetOne], self.playerHand[targetTwo] = self.playerHand[targetTwo], self.playerHand[targetOne]
 
-    def playModifier(self, player, playerCount) -> int:
+    def playModifier(self, player: int, currentRoll: int, isAttacking: bool) -> int:
         boost = 0
         if not self.hasModifier():
-            if self.testingPhase: print("You don't have a modifier")
+            if self.testingPhase: print("You don't have a modifier") #This won't matter because the player won't get the option to pick one
             return 0
         index = int(input("Which Card: "))
-        
-        if Cards[self.playerHand[player][index]]["Positive Effect"] == 0:
-            boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
-        elif Cards[self.playerHand[player][index]]["Negative Effect"] == 0:
-            boost = Cards[self.playerHand[player][index]]["Positive Effect"]
-        else:
-            boostSign = int(input("+ or - (1 or 0): "))
-            if boostSign == 1:
-                boost = Cards[self.playerHand[player][index]]["Positive Effect"]
-            else:
-                boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
+        match(Cards[self.playerHand[player][index]]["Effect"]):
+            case cardEffect.Modifier:
+                boostSign = int(input("+ or - (1 or 0): "))
+                if boostSign == 1:
+                    boost = Cards[self.playerHand[player][index]]["Positive Effect"]
+                else:
+                    boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
+            case cardEffect.OneModifier:
+                if Cards[self.playerHand[player][index]]["Positive Effect"] == 0:
+                    boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
+                elif Cards[self.playerHand[player][index]]["Negative Effect"] == 0:
+                    boost = Cards[self.playerHand[player][index]]["Positive Effect"]
+            case cardEffect.Draw2Modifier:
+                boostSign = int(input("+ or - (1 or 0): "))
+                if boostSign == 1:
+                    boost = 1
+                else:
+                    boost -= 1
+                self.drawCard(player,2)
+            case cardEffect.Draw1Modifier:
+                boostSign = int(input("+ or - (1 or 0): "))
+                if boostSign == 1:
+                    boost = 2
+                else:
+                    boost -= 1
+                self.drawCard(player)
+            case cardEffect.DrawIfAboveModifier:
+                boost = 4
+                if currentRoll + boost > 11:
+                    self.drawCard(player)
+            case cardEffect.SearchDiscBelowMod:
+                boost -= 4
+                if currentRoll + boost < 3:
+                    self.drawCard(player)
+            case cardEffect.AtkBonusModifier:
+                if player == self.activePlayer and isAttacking:
+                    positiveBoost = 4
+                else:
+                    positiveBoost = 2
+                boostSign = int(input("+ or - (1 or 0): "))
+                if boostSign == 1:
+                    boost = positiveBoost
+                else:
+                    boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
+            case cardEffect.DiscardHandModifier:
+                self.discardHand(player)
+                boost = 7
+            case cardEffect.Discard1Modifier:
+                if len(self.playerHand[player]) > 0:
+                    self.discardSpecific(player)
+                    if Cards[self.playerHand[player][index]]["Positive Effect"] == 0:
+                        boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
+                    elif Cards[self.playerHand[player][index]]["Negative Effect"] == 0:
+                        boost = Cards[self.playerHand[player][index]]["Positive Effect"]
+
+
         self.discardPile.append(self.playerHand[player].pop(index))
         if self.playerLeaders[player] == "Protecting Horn":
             bonus = int(input())
             match(bonus):
                 case 0:
-                    boost += 1
+                    boost = 1
                 case 1:
                     boost -= 1
         return boost
@@ -1395,7 +1441,7 @@ class game():
                     self.discardSpecific(self.activePlayer)
                     diceRoll += 1
             
-        for i in range(1,self.playerCount+1):
+        for i in range(0,self.playerCount):
             if self.playerLeaders[i] == "Noble Shaman" and not self.nobleShamanUsed:
                 if askPlayer():
                     diceRoll -= 1
@@ -1404,7 +1450,7 @@ class game():
         return diceRoll
 
     def allPlayersDiscard(self, hitSelf: bool = True, type=cardType.Any) -> None:
-        for i in range(1,self.playerCount+1):
+        for i in range(0,self.playerCount):
             if hitSelf or i != self.activePlayer:
                 self.discardSpecific(i,type)
 
@@ -1492,12 +1538,12 @@ class game():
             self.endGame()#"Classes", target)
         return heroCount, classSet
 
-    def discardHand(self, player) -> None:
+    def discardHand(self, player: int) -> None:
         if not self.playerHand[self.activePlayer]: return #Return if empty
         handSize = len(self.playerHand[player])
         for card in range(0,handSize):
             self.discardPile.append(self.playerHand[player].pop())
-        for i in range(1,self.playerCount+1):
+        for i in range(0,self.playerCount):
             if "Razor Tongue" in self.playerMonsters[i]:
                 self.drawCard(player=i)
 
@@ -1519,7 +1565,7 @@ class game():
                 count = i
                 continue
             self.discardPile.append(self.playerHand[target].pop(cardIndex))
-        for i in range(1,self.playerCount+1):
+        for i in range(0,self.playerCount):
             if "Razor Tongue" in self.playerMonsters[i] and i != target:
                 self.drawCard(i)
         return count
@@ -1548,11 +1594,11 @@ class game():
             monsterDeck.extend(baqMonsterDeck)
             mainDeck.extend(baqDeck)
 
-        if self.ranked:
-            #Remove all banned monsters from the monster deck
-            for i in range(0,len(rankedMonsterBanlist)):
-                if rankedMonsterBanlist[i] in monsterDeck:
-                    monsterDeck.remove(rankedMonsterBanlist[i])
+        # if self.ranked:
+        #     #Remove all banned monsters from the monster deck
+        #     for i in range(0,len(rankedMonsterBanlist)):
+        #         if rankedMonsterBanlist[i] in monsterDeck:
+        #             monsterDeck.remove(rankedMonsterBanlist[i])
         return req
 
     def selectFromHand(self, target, type=cardType.Any, canCancel: bool = False) -> int:
@@ -1664,7 +1710,7 @@ class game():
         for i in range(0,self.playerCount):
             if "Stagguard" in self.playerEffects[i]:
                 stagguardPlayer: int = i
-        for j in range(1,self.playerCount+1):
+        for j in range(0,self.playerCount):
             if not(stagguardPlayer == -1 or j == stagguardPlayer):
                 continue
             for k in range(0,len(self.playerHand[j])):
