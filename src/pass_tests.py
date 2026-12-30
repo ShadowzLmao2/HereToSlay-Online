@@ -69,11 +69,12 @@ def illusiveTrickster() -> bool:
 
 #Monster Tests
 def calamityMongrel() -> bool:
-    #First, check if it works at all
+    #First, check if it works at all (including if you already have a card in hand)
     reqTestGame.playerMonsters = [["Calamity Mongrel"]]
     reqTestGame.useTestDeck(["Hopper", "Hopper", "Challenge"])
     reqTestGame.drawCard(0)
-    if not (reqTestGame.playerHand[0][0] == "Hopper" and reqTestGame.playerHand[0][1] == "Hopper" and reqTestGame.discardPile[0] == "Challenge"):
+    reqTestGame.playerHand[0] = ["Hopper"]
+    if not (reqTestGame.playerHand[0] == ["Hopper", "Hopper", "Hopper"] and reqTestGame.discardPile[0] == "Challenge"):
         print(f"\033[91m[Calamity Mongrel] has failed - 1\033[37m")
         return False
 
@@ -81,7 +82,7 @@ def calamityMongrel() -> bool:
     reqTestGame.playerHand[0] = []
     reqTestGame.discardPile = []
 
-    #Second, check if you draw a second challenge, this is at index -1
+    #Second, check if you draw a second challenge
     reqTestGame.playerMonsters = [["Calamity Mongrel"]]
     reqTestGame.useTestDeck(["Hopper", "Hopper", "Challenge", "Hopper", "Challenge"])
     reqTestGame.drawCard(0)
@@ -94,7 +95,7 @@ def calamityMongrel() -> bool:
     reqTestGame.playerHand[0] = []
     reqTestGame.discardPile = []
 
-    #Third, check if you draw a second challenge, this is at index -2
+    #Third, check if you draw two challenges
     reqTestGame.playerMonsters = [["Calamity Mongrel"]]
     reqTestGame.useTestDeck(["Hopper", "Hopper", "Hopper", "Challenge", "Challenge"])
     reqTestGame.drawCard(0)
@@ -112,6 +113,8 @@ def resetTests():
 
 #Test Runner
 def runAllTests():# -> tuple[bool, str]:
+    
+    reqTestGame.passingTests = True
     print(f"\033[37m \nTests Started\n")
     allTestsPassed: bool = True
     count = 2
