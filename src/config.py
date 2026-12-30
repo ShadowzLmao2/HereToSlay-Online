@@ -1,5 +1,4 @@
-import sys
-sys.dont_write_bytecode = True
+
 from enum import Enum
 autoUnicornIn1v1 = True
 ExtraEnemyMonsterSlot = False #TODO
@@ -10,7 +9,7 @@ maxRankedCards = 60
 minRankedCards = 40
 
 
-#Currently useless. I have yet to import the images and text for other supported languages
+#Currently unused. I have yet to import the images and text for other supported languages
 class languages(Enum):
     English = 0 #Full Support
     Italian = 1 #Base Game and WaD

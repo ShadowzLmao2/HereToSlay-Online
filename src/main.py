@@ -1,6 +1,3 @@
-import sys
-sys.dont_write_bytecode = True
-
 from config import *
 from cards import *
 from functions import *
@@ -14,12 +11,12 @@ from strings import *
 from random import randint, shuffle
 #from enum import Enum
 class game():
-    __slots__ = ('playerCount','ranked','gamemode','turnCount','activePlayer','heroAbilityUsed','leaderAbiltiyUsed','gameEnded',
-                 'discardPile','p1Discard','p2Discard','playerLeaders','unstableUnicornTarget','playerMonsters','leaderAbilityUsed',
-                 'playerHeroes','heroItems','maskClass','playerBanners','playerEffects','playerHand','monsterField','nobleShamanUsed',
-                 'leaderCurrentType','muscipulaRex','canModify','activatedBanner','hunterBanner','dragalterModifier','globalModifier',
-                 'AP','WarriorsAndDruids','BerserkersAndNecromancers','DragonSorcerers','BannerQuest','HereToSleigh','KSEandLimited',
-                 'MonsterExpansion','ExtraEnemyMonsterSlot','winCountReq','manualControlMode','testingPhase')
+    __slots__ = ('playerCount','ranked','gamemode','turnCount','activePlayer','heroAbilityUsed','leaderAbilityUsed','gameEnded',
+                 'discardPile','p1Discard','p2Discard','playerLeaders','unstableUnicornTarget','playerMonsters','playerHeroes',
+                 'heroItems','maskClass','playerBanners','playerEffects','playerHand','monsterField','nobleShamanUsed','leaderCurrentType',
+                 'muscipulaRex','canModify','activatedBanner','hunterBanner','dragalterModifier','globalModifier','AP','WarriorsAndDruids',
+                 'BerserkersAndNecromancers','DragonSorcerers','BannerQuest','HereToSleigh','KSEandLimited','MonsterExpansion',
+                 'ExtraEnemyMonsterSlot','winCountReq','manualControlMode','testingPhase')
     def __init__(self, playerCount: int, ranked: bool = False, gamemode: int = 1):
         self.playerCount = playerCount
         self.turnCount = 0
@@ -1715,6 +1712,7 @@ class game():
                 return
         self.manualControlMode = True
         return
+    
 #Stores the x and y values of a button, as when a button is hidden it loses said values
 class position:
     x = 0
@@ -1722,3 +1720,8 @@ class position:
     def __init__(self, x, y):
         self.x = x
         self.y = y
+
+
+
+if __name__ == '__main__':
+    localGame = game(2)

@@ -3,9 +3,6 @@ from config import *
 #from card_images import *
 from ranked_banlist import *
 
-import sys
-sys.dont_write_bytecode = True
-
 class rollEffect(Enum):
     saffyrePhoenix = 0
     

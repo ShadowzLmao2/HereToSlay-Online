@@ -1,18 +1,16 @@
-import sys
-sys.dont_write_bytecode = True
-
 from config import *
 from random import randint, shuffle, getrandbits
 from cards import *
 from strings import *
+lazy import secrets
 
 def confirmationBox(message) -> bool:
     print(message)
     #create a yes or no box with the message given (taken from strings.py)
     return True #temporarily true, needs user input
 
-def flipCoin() -> bool: #No declaration because it returns a bool when only flipped once
-    return bool(getrandbits(1))
+def flipCoin() -> bool:
+    return bool(secrets.randbits(1)) #Using this instead of random.getrandbits(1) because it makes it harder to create cheats for the game to predict the RNG
 
 def chooseHand(canCancel: bool = True) -> tuple[int,bool]: #This function handles the input on the UI side
     #-1 is for cancelling, -2 is for undeclared

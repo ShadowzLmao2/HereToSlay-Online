@@ -1,6 +1,4 @@
-import sys
-sys.dont_write_bytecode = True
-
+lazy import secrets
 from pympler import asizeof #Used to test memory usage
 from card_images import *
 from strings import *
@@ -26,8 +24,9 @@ def testMemoryUsage():
     print(f"Memory usage of game class: {asizeof.asizeof(memoryTestGame)} bytes")
     '''
     9632 bytes before slots optimization
-    6688 bytes after slots optimization
+    6680 bytes after slots optimization
     7336 bytes after making all of the expansions into a dictionary
     '''
-testMemoryUsage()
+if __name__ == '__main__':
+    testMemoryUsage()
 #testWin() #Run testWin and dont give an input to just test the game

@@ -2,8 +2,7 @@ from draw import *
 from main import *
 import sys
 import tkinter as tk
-from tkinter import *
-from tkinter import ttk
+import createLocalGame
 from PIL import Image, ImageTk  # Import PIL for PNG support
 
 #Dictionary containing all of the button data for buttons that are not intended to move
@@ -23,7 +22,7 @@ StaticButtons = {
         "y": 0,
         "type": 'text',
         "value": 'Start',
-        "method": startGame,
+        "method": createGame,
         "centered": True,
     },
     "rankedButton": {
@@ -32,7 +31,7 @@ StaticButtons = {
         "y": 0,
         "type": "text",
         "value": 'Ranked', #The index of the image we want (I couldn't get cardImageRef to work bc I'm dumb, if you can get it to work plz do)
-        "method": startGame,
+        "method": createGame,
         "centered": True,
     },
     "settingsButton": {
@@ -41,7 +40,7 @@ StaticButtons = {
         "y": 0,
         "type": "text",
         "value": "Settings",
-        "method": startGame,
+        "method": createGame,
         "centered": True,
     },
     "quitButton": {

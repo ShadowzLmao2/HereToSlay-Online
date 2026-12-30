@@ -10,6 +10,7 @@ and if both return a version number, then you are good. If not, install Python f
 Once that's done, you need to install Pygame. Run `pip install pygame` or `pip install pygame-ce` if that doesn't work.  
 If you already have it downloaded, you can run `pip install pygame --upgrade` to update it instead. Use `pip install pygame-ce -- upgrade` if you used -ce when you installed.  
 You'll need to repeat the same process for pygame_gui, so you can run `pip install pygame_gui` or `pip install pygame_gui --upgrade` in your terminal.  
+For the image stuff, run `python3 -m pip install Pillow`, and if you already have Pillow installed, run `python3 -m pip install --upgrade Pillow`  
 
 To get Cython working, run `pip install Cython` - it also works with a lowercase 'c'
 You can instead update Taichi by running `pip install --upgrade Cython`
