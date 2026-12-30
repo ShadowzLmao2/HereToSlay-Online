@@ -1068,7 +1068,7 @@ Cards = {
         "Image" : 'src/card_images/WarriorsAndDruids/Cards/-4WaDModifier.png',
         "Effect" : cardEffect.SearchDiscBelowMod,
         "Negative Effect" : 4,
-        "Postive Effect" : 0,
+        "Positive Effect" : 0,
         "Card Type" : cardType.Modifier,
         "Description" : "Play this card after any player (including you) rolls the dice. -4 that roll. If the roll is modified below 2, choose a card from the discard pile and add it to your hand."
     },

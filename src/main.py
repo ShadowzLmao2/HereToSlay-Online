@@ -261,7 +261,7 @@ class game():
                     self.leaderAbilityUsed = True
                 case "Illusive Trickster":
                     if self.checkHand(cardType.Magic, self.activePlayer):
-                        if self.testingPhase: self.discardPile.append(self.playerHand[0].pop(0))
+                        if self.passingTests: self.discardPile.append(self.playerHand[self.activePlayer].pop(0))
                         else: self.discardSpecific(self.activePlayer,cardType.Magic,1)
                         self.drawCard(self.activePlayer,3)
                         self.leaderAbilityUsed = True
@@ -408,7 +408,7 @@ class game():
                     self.pullCard(player,target)
             case cardEffect.BearyWise:
                 self.allPlayersDiscard(hitSelf = False)
-                for i in range(self.playerCount,1,-1):
+                for i in range(self.playerCount-1,-1,-1):
                     print(self.discardPile[-i])
                 index = chooseGY()
                 self.playerHand[player].append(self.discardPile.pop(-index))
@@ -754,7 +754,7 @@ class game():
                 self.discardSpecific(count=count,target=player)
                 self.globalModifier += 2*count
             case cardEffect.Hamlet:
-                for i in range(self.playerCount+1,1,-1):
+                for i in range(self.playerCount-1,-1,-1):
                     for j in range(0,len(self.playerHeroes[i])):
                         if (self.playerHeroes[i][j] != "Hamlet" and i != player) and Cards[self.playerHeroes[i][j]]["Class"] == heroClass.Bard:
                             self.playerHand[i].append(self.playerHeroes[i].pop(j))
@@ -977,12 +977,13 @@ class game():
         elif item == "Prism Mask":
             self.maskClass[target][heroIndex] = chooseClass()
 
-        self.discardPile.append(self.playerHand[self.activePlayer][handIndex])
+        #Equips the item
+        self.heroItems[self.activePlayer].append(self.playerHand[self.activePlayer].pop(handIndex))
+    
         if "Wicked Sea Serpent" in self.playerMonsters[target]:
             self.drawCard(target)
         #Check if you won after equipping a class changing item
         if Cards[item]["Effect"] == cardEffect.Mask: self.getPartyCounts(target)
-        self.playerHand[self.activePlayer].pop(handIndex)
 
     def playHero(self,index,player,loseAP: bool = True) -> None:
         if loseAP:
@@ -1017,7 +1018,7 @@ class game():
         self.getPartyCounts(player) #Check if the player won by playing the last class needed
 
     def challenge(self) -> bool: #Returns false if the challenger fails, true if the challenger wins
-        player = 0
+        player = -1
 
         #Quickly find who hs a challenge - TODO refactor this into one loop
         hasChallenge: list = []
@@ -1030,8 +1031,8 @@ class game():
                 self.discardSpecific(hasChallenge[i],cardType.Challenge)
                 player = hasChallenge[i]
                 break
-        print(f"Player: {player}")
-        if player == 0: return False #Breaks if no one challenges
+        if verboseMode: print(f"Player: {player}")
+        if player == -1: return False #Breaks if no one challenges
 
         #Challenge roll modifiers
         mainRoll = self.rollDice(self.activePlayer)
@@ -1271,10 +1272,10 @@ class game():
                         else: #Lets you not be asked a million times if you don't want to play a hero
                             break
 
-    def canSteal(self, player: int, target: int = 0):
-        if target != 0 and not "Calming Voice" in self.playerEffects[target]:
+    def canSteal(self, player: int, target: int = -1):
+        if target != -1 and not "Calming Voice" in self.playerEffects[target]:
             return True
-        elif target != 0 and "Calming Voice" in self.playerEffects[target]:
+        elif target != -1 and "Calming Voice" in self.playerEffects[target]:
             return False
 
         stealableHero = False
@@ -1286,9 +1287,9 @@ class game():
                 break
         return stealableHero
 
-    def stealHero(self, player: int, target: int = 0) -> None:
+    def stealHero(self, player: int, target: int = -1) -> None:
         if not self.canSteal(player,target): return
-        while target == 0:
+        while target == -1:
             target = self.choosePlayer()
             if "Calming Voice" in self.playerEffects[target]:
                 print("Player protected by Calming Voice")
@@ -1341,12 +1342,12 @@ class game():
                 self.drawCard(player)
             case cardEffect.DrawIfAboveModifier:
                 boost = 4
-                if currentRoll + boost > 11:
+                if currentRoll + boost > 12:
                     self.drawCard(player)
             case cardEffect.SearchDiscBelowMod:
                 boost -= 4
                 if currentRoll + boost < 3:
-                    self.drawCard(player)
+                    self.searchDiscard(player)
             case cardEffect.AtkBonusModifier:
                 if player == self.activePlayer and isAttacking:
                     positiveBoost = 4
@@ -1356,17 +1357,17 @@ class game():
                 if boostSign == 1:
                     boost = positiveBoost
                 else:
-                    boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
+                    boost -= 2
             case cardEffect.DiscardHandModifier:
                 self.discardHand(player)
                 boost = 7
             case cardEffect.Discard1Modifier:
                 if len(self.playerHand[player]) > 0:
-                    self.discardSpecific(player)
                     if Cards[self.playerHand[player][index]]["Positive Effect"] == 0:
                         boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
                     elif Cards[self.playerHand[player][index]]["Negative Effect"] == 0:
                         boost = Cards[self.playerHand[player][index]]["Positive Effect"]
+                    self.discardSpecific(player)
 
 
         self.discardPile.append(self.playerHand[player].pop(index))
@@ -1654,10 +1655,10 @@ class game():
                 case "Unstable Unicorn":
                     #Copy another Leader
                     if playerCount == 2:
-                        if activePlayer == 1:
-                            self.unstableUnicornTarget[activePlayer] = 2
-                        else:
+                        if activePlayer ==  0:
                             self.unstableUnicornTarget[activePlayer] = 1
+                        else:
+                            self.unstableUnicornTarget[activePlayer] = 0
                     else:
                         self.unstableUnicornTarget[activePlayer] = self.choosePlayer()
                 case "Fierce Panguardian":
@@ -1682,7 +1683,7 @@ class game():
     def choosePlayer(self, req: str = "None") -> int:
         if self.playerCount == 2: 
             if self.activePlayer == 1:
-                otherPlayer = 2
+                otherPlayer = 0
             else:
                 otherPlayer = 1
         else:
