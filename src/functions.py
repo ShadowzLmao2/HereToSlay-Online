@@ -27,9 +27,7 @@ def chooseHero() -> int:
     return index
 
 def chooseMonster() -> int:
-    index = 0
-    while index < 1 or index > 3:
-        index = int(input("Choose a monster: "))
+    index = int(input("Choose a monster: ")) #Takes input of 1-3, this will be replaced by buttons in the gui
     return index
 
 def chooseGY() -> int:
@@ -39,21 +37,19 @@ def chooseGY() -> int:
     return index
 
 def chooseClass():
-    cardClass = 0
-    while cardClass < 1 or cardClass > 11:
-        cardClass = int(input("Choose a class: "))
-        match(cardClass):
-            case 0: return heroClass.Fighter
-            case 1: return heroClass.Ranger
-            case 2: return heroClass.Thief
-            case 3: return heroClass.Guardian
-            case 4: return heroClass.Ranger
-            case 5: return heroClass.Wizard
-            case 6: return heroClass.Warrior
-            case 7: return heroClass.Druid
-            case 8: return heroClass.Berserker
-            case 9: return heroClass.Necromancer
-            case 10: return heroClass.Sorcerer
+    cardClass = int(input("Choose a class: ")) #between 0 and 10. Will make it into a dropdown menu or something that also checks expansions
+    match(cardClass):
+        case 0: return heroClass.Fighter
+        case 1: return heroClass.Ranger
+        case 2: return heroClass.Thief
+        case 3: return heroClass.Guardian
+        case 4: return heroClass.Ranger
+        case 5: return heroClass.Wizard
+        case 6: return heroClass.Warrior
+        case 7: return heroClass.Druid
+        case 8: return heroClass.Berserker
+        case 9: return heroClass.Necromancer
+        case 10: return heroClass.Sorcerer
 
 def askPlayer(output: str = "") -> bool: #A yes or no prompt
     if bool(input(output)): return True

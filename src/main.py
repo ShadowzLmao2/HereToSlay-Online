@@ -15,13 +15,15 @@ class game():
                  'discardPile','p1Discard','p2Discard','playerLeaders','unstableUnicornTarget','playerMonsters','playerHeroes',
                  'heroItems','maskClass','playerBanners','playerEffects','playerHand','monsterField','nobleShamanUsed','leaderCurrentType',
                  'muscipulaRex','canModify','activatedBanner','hunterBanner','dragalterModifier','globalModifier','AP','WarriorsAndDruids',
-                 'BerserkersAndNecromancers','DragonSorcerers','BannerQuest','HereToSleigh','KSEandLimited','MonsterExpansion',
+                 'BerserkersAndNecromancers','DragonSorcerers','BannerQuest','HereToSleigh','KSEAndLimited','MonsterExpansion',
                  'ExtraEnemyMonsterSlot','winCountReq','manualControlMode','testingPhase')
-    def __init__(self, playerCount: int, ranked: bool = False, gamemode: int = 1):
+    def __init__(self, playerCount: int, ranked: bool = False, gamemode: int = 1, 
+                 WarriorsAndDruids: bool = False, BerserkersAndNecromancers: bool = False, DragonSorcerers: bool = False, MonsterExpansion: bool = False,
+                 BannerQuest: bool = False, HereToSleigh: bool = False, KSEAndLimited: bool = False,):
         self.playerCount = playerCount
         self.turnCount = 0
         self.gamemode = gamemode #1 is FFA, 2 is 2v2, ranked is separate since there is ranked 1v1 and 2v2
-        self.activePlayer = 1
+        self.activePlayer = 0
         self.ranked = ranked
         self.heroAbilityUsed: list[list[bool]] = [[False],[False],[False],[False],[False],[False],[False]]
         self.leaderAbilityUsed = False
@@ -30,17 +32,17 @@ class game():
         self.discardPile = []
         self.p1Discard = [] #Used for Ranked
         self.p2Discard = [] #Used for Ranked
-        self.playerLeaders = {1 : "None", 2 : "None", 3 : "None", 4 : "None", 5 : "None", 6 : "None"}
-        self.unstableUnicornTarget = {1 : 1, 2 : 2, 3 : 3, 4 : 4, 5 : 5, 6 : 6}
-        self.playerMonsters = [[],[],[],[],[],[],[]] #These all have 7 items, since activeplayer starts at 1,
-        self.playerHeroes   = [[],[],[],[],[],[],[]] #and I'm not manually typing -1 into every []
-        self.heroItems      = [[],[],[],[],[],[],[]] #I should just change activePlayer, but I'm not doing that.
-        self.maskClass      = [[],[],[],[],[],[],[]]
-        self.playerBanners  = [[],[],[],[],[],[],[]]
-        self.playerEffects  = [[],[],[],[],[],[],[]]
-        self.playerHand     = [[],[],[],[],[],[],[]]
+        self.playerLeaders = {0 : "None", 1 : "None", 2 : "None", 3 : "None", 4 : "None", 5 : "None"}
+        self.unstableUnicornTarget = {0 : 0, 1 : 1, 2 : 2, 3 : 3, 4 : 4, 5 : 5}
+        self.playerMonsters = [[],[],[],[],[],[]] #These all have 7 items, since activeplayer starts at 1,
+        self.playerHeroes   = [[],[],[],[],[],[]] #and I'm not manually typing -1 into every []
+        self.heroItems      = [[],[],[],[],[],[]] #I should just change activePlayer, but I'm not doing that.
+        self.maskClass      = [[],[],[],[],[],[]]
+        self.playerBanners  = [[],[],[],[],[],[]]
+        self.playerEffects  = [[],[],[],[],[],[]]
+        self.playerHand     = [[],[],[],[],[],[]]
         self.monsterField   = ["None","None","None"]
-        self.leaderCurrentType = {1 : heroClass.NoClass, 2 : heroClass.NoClass, 3 : heroClass.NoClass, 4 : heroClass.NoClass, 5 : heroClass.NoClass, 6 : heroClass.NoClass}
+        self.leaderCurrentType = {0 : heroClass.NoClass, 1 : heroClass.NoClass, 2 : heroClass.NoClass, 3 : heroClass.NoClass, 4 : heroClass.NoClass, 5 : heroClass.NoClass}
         #Card Effects
         self.nobleShamanUsed = False
         self.muscipulaRex = False
@@ -51,14 +53,13 @@ class game():
         self.globalModifier = 0
         self.AP = 3
         #Function Declarations
-        self.WarriorsAndDruids  = False
-        self.BerserkersAndNecromancers = False
-        self.DragonSorcerers = False
-        self.BannerQuest = False
-        self.HereToSleigh = False
-        self.KSEandLimited = False
-        self.MonsterExpansion = False
-        self.ExtraEnemyMonsterSlot = self.MonsterExpansion
+        self.WarriorsAndDruids  = WarriorsAndDruids
+        self.BerserkersAndNecromancers = BerserkersAndNecromancers
+        self.DragonSorcerers = DragonSorcerers
+        self.BannerQuest = BannerQuest
+        self.HereToSleigh = HereToSleigh
+        self.KSEAndLimited = KSEAndLimited
+        self.ExtraEnemyMonsterSlot = self.MonsterExpansion = MonsterExpansion
         self.winCountReq: int = self.updateDecks() #Removes banned cards
 
         #Debug
@@ -67,8 +68,8 @@ class game():
 
     def incrementPlayer(self):
         if not self.turnCount == 1:
-            if self.activePlayer == self.playerCount:
-                self.activePlayer = 1
+            if self.activePlayer == self.playerCount - 1:
+                self.activePlayer = 0
             else:
                 self.activePlayer += 1
 
@@ -105,13 +106,13 @@ class game():
         while not self.gameEnded:
             #Start of Turn
             if self.testingPhase:
-                print(f"Player {self.activePlayer} turn started")
+                print(f"Player {self.activePlayer + 1} turn started")
             self.startTurn() 
             self.chooseAction() #Waits for input
 
             #End of Turn
             if self.testingPhase:
-                print(f"Player {self.activePlayer} End Phase started")
+                print(f"Player {self.activePlayer + 1} End Phase started")
             if str(input()) == "end":
                 self.endGame()#"Test",1)
             if not self.playerHand[self.activePlayer]:
@@ -133,11 +134,10 @@ class game():
         #Reset the flags
         self.turnCount += 1
         self.globalModifier = 0
-        self.heroAbilityUsed.clear()
+        (self.heroAbilityUsed[player].clear() for player in range(self.playerCount)) #This is probably easier if I just reassign it to []
         self.incrementPlayer()
         self.leaderAbilityUsed = False
         self.playerEffects[self.activePlayer].clear()
-        self.heroAbilityUsed.clear()
         self.leaderAbilityUsed = False
         self.nobleShamanUsed = False
         self.canModify = False
@@ -174,7 +174,7 @@ class game():
         self.gameEnded = True
 
     def chooseAction(self) -> None:
-        print(f"Active Player: {self.activePlayer}")
+        print(f"Active Player: {self.activePlayer + 1}")
         while self.AP > 0 and not self.gameEnded:
             print(self.playerHand[self.activePlayer])
             action: str = input("Do:")
@@ -208,9 +208,12 @@ class game():
                 case "stop":
                     self.endGame()
                     return
+                case "exit":
+                    self.endGame()
+                    return
 
     def playFromHand(self, card: int, cardClass: int) -> None:
-        print(f"Active: {self.activePlayer}")
+        print(f"Active: {self.activePlayer + 1}")
         match(cardClass):
             case cardType.Hero:
                 self.playHero(card, self.activePlayer)
@@ -895,10 +898,6 @@ class game():
                 for i in range(0,3):
                     monsterDeck.insert(0,self.monsterField[i])
                     self.monsterField[i] = monsterDeck.pop()
-                # monsterDeck.insert(0,self.monsterField[1])
-                # monsterDeck.insert(0,self.monsterField[2])
-                # self.monsterField[1] = monsterDeck.pop()
-                # self.monsterField[2] = monsterDeck.pop()
                 self.AP += 1
             case cardEffect.RapidRefresh:
                 self.discardHand(target)
@@ -1160,7 +1159,7 @@ class game():
             self.discardPile.append(self.playerHeroes[target].pop(index))
             if self.heroItems[target][index] == "None": self.heroItems[target].pop(index)
             else: self.discardPile.append(self.heroItems[target].pop(index))
-            self.heroAbilityUsed[target][index].pop()
+            self.heroAbilityUsed[target].pop(index)
 
         #Check for Soul Tether to pop as well
         for i in range(0,len(self.playerHeroes[target])):
@@ -1634,8 +1633,10 @@ class game():
 
     def choosePlayer(self, req: str = "None") -> int:
         if self.playerCount == 2: 
-            player = not(self.activePlayer - 1) + 1
-            otherPlayer = player
+            if self.activePlayer == 1:
+                otherPlayer = 2
+            else:
+                otherPlayer = 1
         else:
             otherPlayer = int(input())
         match(req):
@@ -1648,10 +1649,7 @@ class game():
                 if not self.playerHeroes[self.activePlayer] or (not self.playerHeroes[otherPlayer] and self.playerCount == 2):
                     self.choosePlayer(req = "hasHero")
             case "None": #Non-specific, no requirements
-                if self.playerCount == 2: 
-                    return player
-                else:
-                    player = int(input())
+                return otherPlayer
         return player
     
     def checkHand(self, cardType, player: int) -> bool:
@@ -1725,3 +1723,4 @@ class position:
 
 if __name__ == '__main__':
     localGame = game(2)
+    localGame.startGame()
