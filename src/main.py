@@ -8,14 +8,18 @@ from strings import *
 #lazy import tutorial
 # lazy import functions
 # lazy import strings
-
 # from setuptools import setup
 # from Cython.Build import cythonize
 
 from random import randint, shuffle
 #from enum import Enum
-
 class game():
+    __slots__ = ('playerCount','ranked','gamemode','turnCount','activePlayer','heroAbilityUsed','leaderAbiltiyUsed','gameEnded',
+                 'discardPile','p1Discard','p2Discard','playerLeaders','unstableUnicornTarget','playerMonsters','leaderAbilityUsed',
+                 'playerHeroes','heroItems','maskClass','playerBanners','playerEffects','playerHand','monsterField','nobleShamanUsed',
+                 'leaderCurrentType','muscipulaRex','canModify','activatedBanner','hunterBanner','dragalterModifier','globalModifier',
+                 'AP','WarriorsAndDruids','BerserkersAndNecromancers','DragonSorcerers','BannerQuest','HereToSleigh','KSEandLimited',
+                 'MonsterExpansion','ExtraEnemyMonsterSlot','winCountReq','manualControlMode','testingPhase')
     def __init__(self, playerCount: int, ranked: bool = False, gamemode: int = 1):
         self.playerCount = playerCount
         self.turnCount = 0
@@ -58,7 +62,7 @@ class game():
         self.KSEandLimited = False
         self.MonsterExpansion = False
         self.ExtraEnemyMonsterSlot = self.MonsterExpansion
-        self.winCountReq = self.updateDecks() #Removes banned cards
+        self.winCountReq: int = self.updateDecks() #Removes banned cards
 
         #Debug
         self.manualControlMode = False
@@ -1488,7 +1492,7 @@ class game():
         if self.testingPhase:
             print(f"Hero Count: {heroCount}")
             print(f"Classes in Party: {classSet}")
-        if len(classSet) >= self.heroWinCount:
+        if len(classSet) >= self.winCountReq:
             self.endGame()#"Classes", target)
         return heroCount, classSet
 
@@ -1524,19 +1528,19 @@ class game():
                 self.drawCard(i)
         return count
 
-    def updateDecks(self):
+    def updateDecks(self) -> int:
         #Configs add cards to the deck in use
         #Sets how many classes you need to win based on the expansions in use
-        self.heroWinCount = 5
+        req = 5
         #Adds the cards from each expansion to the main deck and monster deck
         if self.WarriorsAndDruids:
             monsterDeck.extend(wadMonsterDeck)
             mainDeck.extend(wadDeck)
-            self.heroWinCount = 7
+            req = 7
         if self.BerserkersAndNecromancers:
             monsterDeck.extend(banMonsterDeck)
             mainDeck.extend(banDeck)
-            self.heroWinCount = 7
+            req = 7
         if self.DragonSorcerers:
             monsterDeck.extend(dsMonsterDeck)
             mainDeck.extend(dsDeck)
@@ -1553,6 +1557,7 @@ class game():
             for i in range(0,len(rankedMonsterBanlist)):
                 if rankedMonsterBanlist[i] in monsterDeck:
                     monsterDeck.remove(rankedMonsterBanlist[i])
+        return req
 
     def selectFromHand(self, target, type=cardType.Any, canCancel: bool = False) -> int:
         #Stops the player from being able to discard if they cannot discard the specific type of card they need to activate the effect

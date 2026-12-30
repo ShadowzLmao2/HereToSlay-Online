@@ -15,6 +15,8 @@ To get Cython working, run `pip install Cython` - it also works with a lowercase
 You can instead update Taichi by running `pip install --upgrade Cython`
 In the windows search bar, search "Use developer features", and under terminal, make sure "Enable sudo" is on.  
   
+If you are working on the code, run `pip install pympler` because it is used to track memory usage.
+
 To run the game, go into terminal (or a python terminal or any IDE if that works for you) and run draw.py (go into the src folder with the cd command and type `python run.py`)  
   
 An online port of Here to Slay by UnstableGames. Go to https://unstablegames.com/collections/here-to-slay to purchase the original game. This port aims to include customizable decks per person with a ranked gamemode and the standard game with all Expansions selectable. It also includes all Expansions and Kickstarter cards. 1v1 and 2v2 ranked modes will be made available. FFA and 2v2 quickplays will also be made.  
@@ -67,6 +69,12 @@ Todo:
 - Not much point implementing Sleigh gamemode, but it is on the list
 - Implement BQ rules and BQ cards
 
+Potential Optimizations:
+- LRU Cache: I don't think I call any functions repeatedly, so not much point there.
+- __slots__: reduces the amount of memory used up by classes. Already implemented for game()
+- List Comprehension: I don't fully understand how this works
+- Generators: Increment loops one at a time for huge memory savings
+
 Notes:
 - "Tokens" are used to tell what class a hero/leader is currently on a hero/leader that can change their class.
 - When Banner Quest is enabled, the game cannot be won by having 5/7 heroes of different classes. Only by slaying 3 monsters or having 3 banners
@@ -116,7 +124,7 @@ Considering Banning: Mass Sacrifice, Captivating Spell, Even Bigger Ring, Mega S
 Wiki: https://www.unstablegameswiki.com/index.php?title=Here_To_Slay
 
 Fun details:
-Even bigger ring gives up to a 55.6% chance higher than without to succeed. (from 8+ or 9+)
+Even Bigger Ring gives up to a 55.6% chance higher than without to succeed. (from 8+ or 9+)
 
 
 Questions:

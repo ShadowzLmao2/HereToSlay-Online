@@ -1,6 +1,7 @@
 import sys
 sys.dont_write_bytecode = True
 
+from pympler import asizeof #Used to test memory usage
 from card_images import *
 from strings import *
 from config import *
@@ -20,10 +21,13 @@ PreGame Phase      - "PreGame Phase initialized"
 Player Turn Phase  - Player # is printed and their turn is started. Currently, the turn ends right away
 '''
 #What you want to test (comment out all other test functions):
-#print("_________________________________________________________________________________________________________________________________________________________________________________________________________________________________")
-
-sampleList = [1,2,3,4]
-sampleList.append(5)
-print(sampleList)
-print(sampleList.pop(-2))
+def testMemoryUsage():
+    memoryTestGame = game(2)
+    print(f"Memory usage of game class: {asizeof.asizeof(memoryTestGame)} bytes")
+    '''
+    9632 bytes before slots optimization
+    6688 bytes after slots optimization
+    7336 bytes after making all of the expansions into a dictionary
+    '''
+testMemoryUsage()
 #testWin() #Run testWin and dont give an input to just test the game

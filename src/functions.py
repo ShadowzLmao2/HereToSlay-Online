@@ -40,7 +40,6 @@ def chooseGY() -> int:
         index = int(input("Choose a card from the discard pile: "))
     return index
 
-
 def chooseClass():
     cardClass = 0
     while cardClass < 1 or cardClass > 11:
