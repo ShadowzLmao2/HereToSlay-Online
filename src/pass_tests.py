@@ -3,9 +3,8 @@ from config import *
 from cards import *
 from main import *
 
-sys.dont_write_bytecode = True
-#ranked = True
-playerCount = 4
+reqTestGame = game(2,1,True,True,True,True,True,False,True)
+reqTestGame.activePlayer = 0
 '''
 All Mandatory Tests
     Must be passed before pushing to main
@@ -18,24 +17,6 @@ Categories:
 
 Other Potential Categories - Inputs, End of Turn effects
 '''
-def runAllTests() -> tuple[bool, str]:
-    allTestsPassed: bool = False
-    for i in range(0,100):
-        #if not ...
-            #allTestsPassed = False
-            #whichFailed.append()
-            #print(f"\033[91m {i} has failed")
-        #else:
-            #print(f"\033[92m {i} has succeeded")
-        pass
-
-    if not allTestsPassed: 
-        color = '\033[91m'
-    else: color = '\033[92m'
-    return allTestsPassed, color
-
-result, color = runAllTests()
-print(f"{color}{result}")
 
 #Game Mechanic Tests
 '''
@@ -73,3 +54,100 @@ Win the Game (3-4 Monsters, 5-7 Classes)
 Discard Hand/Specific
 Spend AP
 '''
+#Hero Tests
+def illusiveTrickster() -> bool:
+    reqTestGame.playerLeaders[0] = "Illusive Trickster"
+    reqTestGame.useTestDeck(["Hopper", "Hopper", "Hopper"])
+    reqTestGame.playerHand[0].append("Critical Boost")
+    if verboseMode: print(reqTestGame.playerHand[0])
+    reqTestGame.activateLeaderAbility()
+    if reqTestGame.playerHand[0][0] == "Hopper" and reqTestGame.playerHand[0][1] == "Hopper" and reqTestGame.playerHand[0][2] == "Hopper" and reqTestGame.discardPile[0] == "Critical Boost":
+        print(f"\033[92m[Illusive Trickster] has succeeded\033[37m")
+        return True
+    print(f"\033[91m[Illusive Trickster] has failed\033[37m")
+    return False
+
+#Monster Tests
+def calamityMongrel() -> bool:
+    #First, check if it works at all
+    reqTestGame.playerMonsters = [["Calamity Mongrel"]]
+    reqTestGame.useTestDeck(["Hopper", "Hopper", "Challenge"])
+    reqTestGame.drawCard(0)
+    if not (reqTestGame.playerHand[0][0] == "Hopper" and reqTestGame.playerHand[0][1] == "Hopper" and reqTestGame.discardPile[0] == "Challenge"):
+        print(f"\033[91m[Calamity Mongrel] has failed - 1\033[37m")
+        return False
+
+    #Reset the test
+    reqTestGame.playerHand[0] = []
+    reqTestGame.discardPile = []
+
+    #Second, check if you draw a second challenge, this is at index -1
+    reqTestGame.playerMonsters = [["Calamity Mongrel"]]
+    reqTestGame.useTestDeck(["Hopper", "Hopper", "Challenge", "Hopper", "Challenge"])
+    reqTestGame.drawCard(0)
+    if not (reqTestGame.playerHand[0][0] == "Hopper" and reqTestGame.playerHand[0][1] == "Hopper" and reqTestGame.playerHand[0][2] == "Hopper" 
+            and reqTestGame.discardPile[0] == "Challenge" and reqTestGame.discardPile[1] == "Challenge"):
+        print(f"\033[91m[Calamity Mongrel] has failed - 2\033[37m")
+        return False
+    
+    #Reset the test
+    reqTestGame.playerHand[0] = []
+    reqTestGame.discardPile = []
+
+    #Third, check if you draw a second challenge, this is at index -2
+    reqTestGame.playerMonsters = [["Calamity Mongrel"]]
+    reqTestGame.useTestDeck(["Hopper", "Hopper", "Hopper", "Challenge", "Challenge"])
+    reqTestGame.drawCard(0)
+    if not (reqTestGame.playerHand[0][0] == "Hopper" and reqTestGame.playerHand[0][1] == "Hopper" and reqTestGame.playerHand[0][2] == "Hopper" 
+            and reqTestGame.discardPile[0] == "Challenge" and reqTestGame.discardPile[1] == "Challenge"):
+        print(f"\033[91m[Calamity Mongrel] has failed - 3\033[37m")
+        return False
+    print(f"\033[92m[Calamity Mongrel] has succeeded\033[37m")
+    return True
+
+def resetTests():
+    reqTestGame.playerHand[0].clear()
+    reqTestGame.discardPile.clear()
+    return
+
+#Test Runner
+def runAllTests():# -> tuple[bool, str]:
+    print(f"\033[37m \nTests Started\n")
+    allTestsPassed: bool = True
+    count = 2
+    allTestResults = 0
+
+
+    #Leaders
+    allTestResults += int(illusiveTrickster())
+    resetTests()
+
+    #Monsters
+    allTestResults += int(calamityMongrel())
+    resetTests()
+
+
+    print("")
+    if allTestResults < count:
+        allTestsPassed = False
+        print("\033[91mNot all tests have passed")
+    else:
+        print(f"\033[92mAll tests have passed")
+
+    #for i in range(0,100):
+        #if not ...
+            #allTestsPassed = False
+            #whichFailed.append()
+        #pass
+
+    # if not allTestsPassed: 
+    #     color = '\033[91m'
+    # else: color = '\033[92m'
+    print(f"\033[37mTests Finished\n")
+    return #allTestsPassed, color
+
+
+if __name__ == "__main__":
+    #result, color = 
+    runAllTests()
+    #print(f"{color}{result}")

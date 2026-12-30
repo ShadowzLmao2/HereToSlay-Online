@@ -66,6 +66,11 @@ class game():
         self.manualControlMode = False
         self.testingPhase = True
 
+    def useTestDeck(self, testDeck: list[str]):
+        global mainDeck
+        mainDeck = testDeck
+        if verboseMode: print(f"Main Deck: {mainDeck}")
+
     def incrementPlayer(self):
         if not self.turnCount == 1:
             if self.activePlayer == self.playerCount - 1:
@@ -253,7 +258,8 @@ class game():
                     self.leaderAbilityUsed = True
                 case "Illusive Trickster":
                     if self.checkHand(cardType.Magic, self.activePlayer):
-                        self.discardSpecific(self.activePlayer,cardType.Magic,1)
+                        if self.testingPhase: self.discardPile.append(self.playerHand[0].pop(0))
+                        else: self.discardSpecific(self.activePlayer,cardType.Magic,1)
                         self.drawCard(self.activePlayer,3)
                         self.leaderAbilityUsed = True
 
@@ -818,6 +824,8 @@ class game():
             if self.heroItems[player][index] == "Soulbound Grimoire":
                 self.AP -= 1
             self.AP -= 1
+        
+        self.heroAbilityUsed[player][index] = True
         diceRoll = self.rollDice(player,index) #includes item buffs
         #card = self.playerHeroes[player][index]
         #print(f"Required: {Cards[card]["Effect Roll"]}")
@@ -832,8 +840,6 @@ class game():
                     diceRoll += self.modifier(diceRoll)
         print(self.playerHeroes[player][index])
         if diceRoll >= Cards[self.playerHeroes[player][index]]["Effect Roll"]:
-            if not self.activatedBanner:
-                self.heroAbilityUsed[player][index] = True
             #Leaders
             if self.playerLeaders[player] == "Veiled Raider" and diceRoll >= 12:
                 self.stealHero(player)
@@ -973,6 +979,7 @@ class game():
             self.drawCard(target)
         #Check if you won after equipping a class changing item
         if Cards[item]["Effect"] == cardEffect.Mask: self.getPartyCounts(target)
+        self.playerHand[self.activePlayer].pop(handIndex)
 
     def playHero(self,index,player,loseAP: bool = True) -> None:
         if loseAP:
@@ -1004,10 +1011,10 @@ class game():
         if self.testingPhase: print(f"Items: {self.heroItems[player]}")
         self.activateHeroAbility(player,len(self.playerHeroes[player])-1,True)
 
+        self.getPartyCounts(player) #Check if the player won by playing the last class needed
+
     def challenge(self) -> bool: #Returns false if the challenger fails, true if the challenger wins
         player = 0
-        #Mighty Blade protects from Challenges
-        if "Mighty Blade" in self.playerEffects[self.activePlayer]: return False
 
         #Quickly find who hs a challenge - TODO refactor this into one loop
         hasChallenge: list = []
@@ -1044,9 +1051,9 @@ class game():
         # Ideally, both rolls are displayed and every player is asked once if they want to use a modifier, then they choose which one to modify
         if "Possessed Plush" in self.playerMonsters[player]:
             self.drawCard(player=player)
-        if mainRoll < challengeRoll:
-            return True
-        return False
+        if mainRoll > challengeRoll:
+            return False
+        return True
 
     def modifier(self, currentRoll: int, isAttacking: bool = False) -> int: #Current Roll is used for the +/- 4 Warriors and Druids modifier
         count: int = 0
@@ -1134,7 +1141,7 @@ class game():
         heroDestroyed = ""
 
         #Protects from destruction
-        if "Terratuga" in self.playerMonsters[target]: return heroDestroyed
+        if "Mighty Blade" in self.playerEffects[target] or "Terratuga" in self.playerMonsters[target]: return heroDestroyed
 
         #Steals instead of destroying
         if "Corrupted Sabretooth" in self.playerMonsters[player] and self.canSteal(player,target): 
@@ -1195,7 +1202,7 @@ class game():
     def searchDiscard(self, player, cardType = cardType.Any, alternateCardType = cardType.Any) -> None:
         validTargets: list[int] = []
         if cardType != cardType.Any:
-            for i in range(len(self.discardPile),0,-1):
+            for i in range(len(self.discardPile)-1,-1,-1):
                 if Cards[self.discardPile[i]]["Card Type"] == cardType:
                     print(f"{i}, {self.discardPile[i]}")
                     validTargets.append(i)
@@ -1467,37 +1474,37 @@ class game():
 
     def drawCard(self, player: int, count: int = 1) -> None:
         newCount = 0
-        print(f"Active: {player}")
         for i in range(0,count):
             if len(mainDeck) == 0:
                 self.shuffleGYintoDeck()
             self.playerHand[player].append(mainDeck.pop())
+        if verboseMode: print(f"After Draw: {self.playerHand[player]}")
+
         discardIndex = []
-        if self.testingPhase:
-            print(f"Negative count: {-count}")
-        for i in range(-1,-count-1,-1):
-            print(f"Index: {i}")
-            print(f"Card: {self.playerHand[player][i]}")
-            if Cards[self.playerHand[player][i]]["Card Type"] == cardType.Modifier and "Rex Major" in self.playerMonsters[player]:
-                if askPlayer("Draw Again?"):
-                    newCount += 1
-            elif Cards[self.playerHand[player][i]]["Card Type"] == cardType.Challenge and "Calamity Mongrel" in self.playerMonsters[player]:
-                if askPlayer("Discard and Draw 2 More?"):
-                    newCount += 2
-                    discardIndex.append(i)
-                    self.discardPile.append(self.playerHand[player].pop(i))
-            elif Cards[self.playerHand[player][i]]["Card Type"] == cardType.Magic and "Orthus" in self.playerMonsters[player]:
+        for i in range(1,count+1):
+            if "Rex Major" in self.playerMonsters[player]:
+                for i in range(0,count):
+                    if Cards[self.playerHand[player][-i]]["Card Type"] == cardType.Modifier:
+                        if askPlayer("Draw Again?"):
+                            newCount += 1
+            elif "Calamity Mongrel" in self.playerMonsters[player]:
+                for i in range(count):
+                    if Cards[self.playerHand[player][-i]]["Card Type"] == cardType.Challenge:
+                        if self.testingPhase or askPlayer(f"Discard card at index {len(self.playerHand[player]) - i} and Draw 2 More?"):
+                            newCount += 2
+                            discardIndex.append(-i)
+                            self.discardPile.append(self.playerHand[player].pop(-i))
+            elif Cards[self.playerHand[player][-i]]["Card Type"] == cardType.Magic and "Orthus" in self.playerMonsters[player]:
                 if askPlayer():
-                    self.playMagic(i,player)
-            elif Cards[self.playerHand[player][i]]["Card Type"] == cardType.Item and "Malamammoth" in self.playerMonsters[player]:
+                    self.playMagic(-i,player)
+            elif Cards[self.playerHand[player][-i]]["Card Type"] == cardType.Item and "Malamammoth" in self.playerMonsters[player]:
                 if askPlayer():
-                    self.playItem(chooseHero(),i,player)
-        if self.testingPhase:
-            print(f"newCount: {newCount}")
-            print(self.playerHand[player])
+                    self.playItem(chooseHero(),-i,player)
         if discardIndex:
-            for i in range(0,len(discardIndex)):
-                self.discardPile.append(self.playerHand[player].pop(discardIndex[i]))
+            discardIndex.sort()
+            for i in range(1,len(discardIndex)):
+                self.discardPile.append(self.playerHand[player].pop(discardIndex[-i]))
+        if verboseMode: print(f"After Discard: {self.playerHand[player]}")
         if newCount > 0:
             self.drawCard(player,newCount)
 
@@ -1573,7 +1580,7 @@ class game():
     def updateDecks(self) -> int:
         #Configs add cards to the deck in use
         #Sets how many classes you need to win based on the expansions in use
-        req = 5
+        req = 6
         #Adds the cards from each expansion to the main deck and monster deck
         if self.WarriorsAndDruids:
             monsterDeck.extend(wadMonsterDeck)
@@ -1698,9 +1705,9 @@ class game():
                 return otherPlayer
         return player
     
-    def checkHand(self, cardType, player: int) -> bool:
-        for card in self.playerHand[player]:
-            if Cards[(self.playerHand[player][card])]["Card Type"] == cardType:
+    def checkHand(self, type, player: int) -> bool:
+        for card in range(0,len(self.playerHand[player])):
+            if Cards[self.playerHand[player][card]]["Card Type"] == type:
                 return True
         return False
     

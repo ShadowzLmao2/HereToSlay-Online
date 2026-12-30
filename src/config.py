@@ -7,6 +7,7 @@ framerate = 120
 #Ranked
 maxRankedCards = 60
 minRankedCards = 40
+verboseMode = False
 
 
 #Currently unused. I have yet to import the images and text for other supported languages

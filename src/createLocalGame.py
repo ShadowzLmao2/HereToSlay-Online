@@ -1,7 +1,7 @@
 import main
 lazy import secrets
 def createCode() -> str:
-    token = secrets.token_hex(8)
+    token = secrets.token_urlsafe(8)
     return token
 
 def createGame(token: str, playerCount: int = 2):
