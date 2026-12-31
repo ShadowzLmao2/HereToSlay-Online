@@ -2,6 +2,7 @@ from strings import *
 from config import *
 from cards import *
 from main import *
+lazy import logging
 
 reqTestGame = game(2,1,True,True,True,True,True,False,True)
 reqTestGame.activePlayer = 0
@@ -151,6 +152,10 @@ def runAllTests():# -> tuple[bool, str]:
 
 
 if __name__ == "__main__":
+    logging.basicConfig(filename='debug_logs.log', encoding='utf-8', level=logging.DEBUG,
+                        format='%(levelName)s: %(message)s (Line: %(lineno)d [%(filename)s])',
+                        filemode='w' #Write-only, it rewrites the entire log instead of appending
+                        )
     #result, color = 
     runAllTests()
     #print(f"{color}{result}")

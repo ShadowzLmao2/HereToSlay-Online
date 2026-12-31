@@ -27,6 +27,6 @@ def testMemoryUsage():
     6680 bytes after slots optimization
     7336 bytes after making all of the expansions into a dictionary
     '''
-if __name__ == '__main__':
-    testMemoryUsage()
+#if __name__ == '__main__':
+    #testMemoryUsage()
 #testWin() #Run testWin and dont give an input to just test the game

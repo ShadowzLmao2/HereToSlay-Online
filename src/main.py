@@ -2,6 +2,7 @@ from config import *
 from cards import *
 from functions import *
 from strings import *
+lazy import logging
 #lazy import tutorial
 # lazy import functions
 # lazy import strings
@@ -99,7 +100,7 @@ class game():
             print("\nMonster Deck:")
         shuffle(monsterDeck)
         self.drawMonsterCard(3)
-        for player in range(1,self.playerCount+1,1):
+        for player in range(0,self.playerCount):
             self.drawCard(player,5)
 
         self.runGame()
@@ -1623,7 +1624,7 @@ class game():
     def chooseLeader(self, playerCount) -> None: #Pick your leader at the start of the game. Only used in casual
         if self.testingPhase:
             print("Leader Section:\n")
-        for i in range(1, playerCount+1):
+        for i in range(0, playerCount):
             self.leaderCurrentType[i] = Leaders[(self.playerLeaders[i])]["Class"]
             if self.testingPhase:
                 print(f"Player {i}: {self.playerLeaders[i]}, Class: {self.leaderCurrentType[i]}")
@@ -1702,10 +1703,7 @@ class game():
         return player
     
     def checkHand(self, type, player: int) -> bool:
-        for card in range(0,len(self.playerHand[player])):
-            if Cards[self.playerHand[player][card]]["Card Type"] == type:
-                return True
-        return False
+        return any(Cards[card]["Card Type"] == type for card in self.playerHand[player])
     
     def hasModifier(self) -> list[int]:
         hasChallenge: list[int] = []
@@ -1722,10 +1720,7 @@ class game():
         return hasChallenge
 
     def hasCardEffect(self, effect,player) -> bool:
-        for i in range(0,len(self.playerHand[player])):
-            if Cards[self.playerHand[player][i]]["Effect"] == effect:
-                return True
-        return False
+        return any(Cards[card]["Effect"] == effect for card in self.playerHand[player])
     
     def excavate(self, player, count, type=cardType.Any) -> None:
         matches: int = 0
@@ -1771,5 +1766,9 @@ class position:
 
 
 if __name__ == '__main__':
+    logging.basicConfig(filename='debug_logs.log', encoding='utf-8', level=logging.ERROR, 
+                        format='%(levelname)s: %(message)s (Line: %(lineno)d [%(filename)s])',
+                        filemode='w' #Write-only, it rewrites the entire log instead of appending
+                        )
     localGame = game(2)
     localGame.startGame()

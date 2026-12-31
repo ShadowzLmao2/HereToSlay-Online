@@ -3,6 +3,12 @@ from card_images import *
 from main import *
 from config import *
 from cards import *
+from functools import cache
+
+@cache
+def loadImage(imagePath,width,height):
+    image = pygame.image.load(imagePath).convert()
+    return pygame.transform.smoothscale(image, (width, height))
 
 #Classes for cards
 class MonsterCard(pygame.sprite.Sprite):
@@ -20,8 +26,7 @@ class MonsterCard(pygame.sprite.Sprite):
         #Create image of sprite
         #If its an image path, assign image with bitmap of where path leads
         if type(imagePath) is str:
-            self.image = pygame.image.load(imagePath).convert()
-            self.image = pygame.transform.smoothscale(self.image, (width, height))
+            self.image = loadImage(imagePath, width, height)
         #Must be an image variable from another monster sprite, so assign that
         else:
             try:
