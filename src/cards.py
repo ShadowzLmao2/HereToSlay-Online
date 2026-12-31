@@ -3160,9 +3160,9 @@ moeDeck = [ #Monster Expansion card list
     ]
 
 #How many images are downloaded and in the folders
-import glob
-globs = glob.iglob('**/[!4]*.png',
-                    root_dir='C:\\Users\\zsado\\Downloads\\htso\\src\\card_images',
-                    recursive=True, include_hidden=True)
-tempArray = list(globs)
-print(len(tempArray))
+# import glob
+# globs = glob.iglob('**/[!4]*.png',
+#                     root_dir='C:\\Users\\zsado\\Downloads\\htso\\src\\card_images',
+#                     recursive=True, include_hidden=True)
+# tempArray = list(globs)
+# print(len(tempArray))

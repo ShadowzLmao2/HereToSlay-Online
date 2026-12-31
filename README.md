@@ -130,5 +130,4 @@ Even Bigger Ring gives up to a 55.6% chance higher than without to succeed. (fro
 
 
 Questions:
-Does Maegisty's effect return Items to the hand too?
 Does the +4 Warriors and Druids modifier let you draw after the modifier is played or after all modifiers are played
