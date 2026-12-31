@@ -28,7 +28,7 @@ def chooseHero() -> int:
 
 def chooseMonster() -> int:
     index = int(input("Choose a monster: ")) #Takes input of 1-3, this will be replaced by buttons in the gui
-    return index
+    return index-1
 
 def chooseGY() -> int:
     index = 0
@@ -43,7 +43,7 @@ def chooseClass():
         case 1: return heroClass.Ranger
         case 2: return heroClass.Thief
         case 3: return heroClass.Guardian
-        case 4: return heroClass.Ranger
+        case 4: return heroClass.Bard
         case 5: return heroClass.Wizard
         case 6: return heroClass.Warrior
         case 7: return heroClass.Druid

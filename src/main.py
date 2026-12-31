@@ -706,8 +706,9 @@ class game():
                 self.canModify = False
             case cardEffect.Dragalter:
                 self.discardSpecific(player,cardType.Modifier)
+                card = Cards[self.discardPile[-1]]
+                self.dragalterModifier = [card.get("Negative Effect",0),card.get("Positive Effect",0)] #Gives 0 if it doesn't exist
                 self.playerEffects[player].append("Dragalter")
-                self.dragalterModifier = [Cards[self.discardPile[-1]]["Negative Effect"],Cards[self.discardPile[-1]]["Positive Effect"]]
             case cardEffect.Dystortivern:
                 target = chooseHero()
                 self.playerLeaders[player],self.playerLeaders[target] = self.playerLeaders[target],self.playerLeaders[player]
@@ -871,7 +872,7 @@ class game():
         self.AP -= 1 #No need to check AP, because if it is 0, it will go to the next player
 
         #Discard the card first so that we don't have issues later on
-        card = self.playerHand[target].pop(index)
+        card = self.playerHand[self.activePlayer].pop(index)
         self.discardPile.append(card)
 
         #The effects of the magic cards
@@ -965,7 +966,7 @@ class game():
                 case 2: self.maskClass[target][heroIndex] = heroClass.Ranger
                 case 3: self.maskClass[target][heroIndex] = heroClass.Thief
                 case 4: self.maskClass[target][heroIndex] = heroClass.Guardian
-                case 5: self.maskClass[target][heroIndex] = heroClass.Ranger
+                case 5: self.maskClass[target][heroIndex] = heroClass.Bard
                 case 6: self.maskClass[target][heroIndex] = heroClass.Wizard
         elif item == "Chaos Mask":
             roll = randint(1,6) + randint(1,6)
@@ -974,7 +975,7 @@ class game():
                 case  4 |  5 |  6: self.maskClass[target][heroIndex] = heroClass.Druid
                 case  7 |  8 |  9: self.maskClass[target][heroIndex] = heroClass.Berserker
                 case 10 | 11 | 12: self.maskClass[target][heroIndex] = heroClass.Necromancer
-        elif item == "Prism Mask":
+        elif item == "Mask of Misfortune":
             self.maskClass[target][heroIndex] = chooseClass()
 
         if "Wicked Sea Serpent" in self.playerMonsters[target]:
@@ -1083,7 +1084,7 @@ class game():
         for i in range(0,self.playerCount):
             if "Crowned Serpent" in self.playerMonsters[i]:
                 self.drawCard(i,count)
-        #TODO add Dragalter's effects
+        #TODO add Dragalter's effects, also this is in the wrong function. It should be in rollDice
         # if "Dragalter" in self.playerEffects[player]:
         #     if bool(input()):
         #         netModifier += dragalterModifier[1]
@@ -1108,10 +1109,7 @@ class game():
 
         for i in range(len(self.playerHeroes[target])-1,0,-1):
             if self.heroItems[target][i] == "Soul Tether":
-                bounce = False
-                if "Maegisty" in self.playerEffects[target]: bounce = True
-                self.removeHero(target,i,bounce)
-                self.discardPile.append(self.playerHeroes[target].pop(i))
+                self.removeHero(target,i,"Maegisty" in self.playerEffects[target])
 
         if self.WarriorsAndDruids:
             for i in range(0,self.playerCount):
@@ -1169,16 +1167,7 @@ class game():
         #Check for Soul Tether to pop as well
         for i in range(0,len(self.playerHeroes[target])):
             if self.heroItems[target][i] == "Soul Tether":
-                #Steals instead of destroying
-                if "Corrupted Sabretooth" in self.playerMonsters[player] and self.canSteal(player,target):
-                    self.playerHeroes[player].append(self.playerHeroes[target].pop(index))
-                    self.heroItems[player].append(self.heroItems[target].pop(index))
-                    self.heroAbilityUsed[player].append(self.heroAbilityUsed[target].pop(index))
-                    
-                #Return to hand
-                bounce = False
-                if "Maegisty" in self.playerEffects[player]: bounce = True
-                self.removeHero(target,i,bounce)
+                self.removeHero(target, i, "Maegisty" in self.playerEffects[target])
 
         #Draw a card when you destroy
         if self.playerLeaders[player] == "Brutal Bow":
@@ -1193,6 +1182,7 @@ class game():
         return heroDestroyed
 
     def searchDiscard(self, player, cardType = cardType.Any, alternateCardType = cardType.Any) -> None:
+        if len(self.discardPile) == 0: return
         validTargets: list[int] = []
         if cardType != cardType.Any:
             for i in range(len(self.discardPile)-1,-1,-1):
@@ -1216,11 +1206,13 @@ class game():
             self.discardPile.append(self.playerHeroes[target].pop(forcedIndex))
         #When you aren't forced to sacrifice a specific hero. Checks for count
         else:
+            for i in range(count):
+                if not self.playerHeroes[target]: break
+                self.removeHero(target, chooseHero(), "Maegisty" in self.playerEffects[target])
+
             for i in range(len(self.playerHeroes[target])-1,0,-1):
                 if self.heroItems[target][i] == "Soul Tether":
-                    bounce = False
-                    if "Maegisty" in self.playerEffects[target]: bounce = True
-                    self.removeHero(target,i,bounce)
+                    self.removeHero(target,i,"Maegisty" in self.playerEffects[target])
 
             if self.WarriorsAndDruids: #Redundency check for optimization(?)
                 for i in range(0,self.playerCount):
@@ -1300,14 +1292,14 @@ class game():
             case cardEffect.Modifier:
                 boostSign = int(input("+ or - (1 or 0): "))
                 if boostSign == 1:
-                    boost = Cards[self.playerHand[player][index]]["Positive Effect"]
+                    boost = Cards[card]["Positive Effect"]
                 else:
-                    boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
+                    boost -= Cards[card]["Negative Effect"]
             case cardEffect.OneModifier:
-                if Cards[self.playerHand[player][index]]["Positive Effect"] == 0:
-                    boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
-                elif Cards[self.playerHand[player][index]]["Negative Effect"] == 0:
-                    boost = Cards[self.playerHand[player][index]]["Positive Effect"]
+                if Cards[card]["Positive Effect"] == 0:
+                    boost -= Cards[card]["Negative Effect"]
+                elif Cards[card]["Negative Effect"] == 0:
+                    boost = Cards[card]["Positive Effect"]
             case cardEffect.Draw2Modifier:
                 boostSign = int(input("+ or - (1 or 0): "))
                 if boostSign == 1:
@@ -1345,10 +1337,10 @@ class game():
                 boost = 7
             case cardEffect.Discard1Modifier:
                 if len(self.playerHand[player]) > 0:
-                    if Cards[self.playerHand[player][index]]["Positive Effect"] == 0:
-                        boost -= Cards[self.playerHand[player][index]]["Negative Effect"]
-                    elif Cards[self.playerHand[player][index]]["Negative Effect"] == 0:
-                        boost = Cards[self.playerHand[player][index]]["Positive Effect"]
+                    if Cards[card]["Positive Effect"] == 0:
+                        boost -= Cards[card]["Negative Effect"]
+                    elif Cards[card]["Negative Effect"] == 0:
+                        boost = Cards[card]["Positive Effect"]
                     self.discardSpecific(player)
 
         if self.playerLeaders[player] == "Protecting Horn":
@@ -1577,6 +1569,8 @@ class game():
         if self.BannerQuest:
             monsterDeck.extend(baqMonsterDeck)
             mainDeck.extend(baqDeck)
+        if self.KSEAndLimited:
+            mainDeck.extend(kseDeck)
 
         # if self.ranked:
         #     #Remove all banned monsters from the monster deck
